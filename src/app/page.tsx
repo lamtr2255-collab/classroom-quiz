@@ -1,4 +1,12 @@
-import { BookOpenCheck, ClipboardCheck, Layers, Users } from 'lucide-react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  BookOpenCheck,
+  ClipboardCheck,
+  Layers,
+  LogIn,
+  Users,
+} from 'lucide-react';
 import { isSupabaseConfigured } from '@/lib/env';
 
 const QUESTION_TYPES = [
@@ -36,54 +44,91 @@ export default function HomePage() {
               Giảng viên và Học viên.
             </p>
           </div>
-          <span
-            className={`inline-flex items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs font-semibold ${
-              supabaseReady
-                ? 'border-[var(--state-correct)] bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
-                : 'border-[var(--state-warn)] bg-[var(--state-warn-soft)] text-[var(--state-warn)]'
-            }`}
-          >
+          <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className={`h-2 w-2 rounded-full ${
-                supabaseReady ? 'bg-[var(--state-correct)]' : 'bg-[var(--state-warn)]'
+              className={`inline-flex items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs font-semibold ${
+                supabaseReady
+                  ? 'border-[var(--state-correct)] bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
+                  : 'border-[var(--state-warn)] bg-[var(--state-warn-soft)] text-[var(--state-warn)]'
               }`}
-            />
-            {supabaseReady ? 'Supabase đã cấu hình' : 'Chưa cấu hình biến môi trường Supabase'}
-          </span>
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  supabaseReady ? 'bg-[var(--state-correct)]' : 'bg-[var(--state-warn)]'
+                }`}
+              />
+              {supabaseReady ? 'Supabase đã cấu hình' : 'Chưa cấu hình biến môi trường Supabase'}
+            </span>
+            <Link
+              href="/login"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              <span>Đăng nhập</span>
+            </Link>
+          </div>
         </div>
       </header>
 
       <main className="mt-6 grid gap-5 md:grid-cols-2">
-        <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-6">
-          <div className="flex items-center gap-2.5 text-[var(--accent-cobalt)]">
-            <Users className="h-5 w-5" aria-hidden="true" />
-            <h2 className="font-serif text-xl font-bold text-[var(--ink-primary)]">
-              Không gian Giảng viên
-            </h2>
+        <section className="flex flex-col justify-between rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-6">
+          <div>
+            <div className="flex items-center gap-2.5 text-[var(--accent-cobalt)]">
+              <Users className="h-5 w-5" aria-hidden="true" />
+              <h2 className="font-serif text-xl font-bold text-[var(--ink-primary)]">
+                Không gian Giảng viên
+              </h2>
+            </div>
+            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+              Quản lý kho câu hỏi tái sử dụng, tạo lớp có mã mời QR, giao bài kiểm tra/bộ
+              thẻ và theo dõi ma trận tiến độ cả lớp theo thời gian thực.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-            Quản lý kho câu hỏi tái sử dụng, tạo lớp có mã mời QR, giao bài kiểm tra/bộ
-            thẻ và theo dõi ma trận tiến độ cả lớp theo thời gian thực.
-          </p>
-          <p className="mt-4 inline-block rounded-[4px] bg-[var(--bg-desk)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]">
-            Kích hoạt từ Module M1 (Auth &amp; Teacher Guard)
-          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/teacher"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--ink-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt)]"
+            >
+              <span>Vào Teacher Studio</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            >
+              Đăng ký bằng mã mời
+            </Link>
+          </div>
         </section>
 
-        <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-6">
-          <div className="flex items-center gap-2.5 text-[var(--accent-cobalt)]">
-            <BookOpenCheck className="h-5 w-5" aria-hidden="true" />
-            <h2 className="font-serif text-xl font-bold text-[var(--ink-primary)]">
-              Không gian Học viên
-            </h2>
+        <section className="flex flex-col justify-between rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-6">
+          <div>
+            <div className="flex items-center gap-2.5 text-[var(--accent-cobalt)]">
+              <BookOpenCheck className="h-5 w-5" aria-hidden="true" />
+              <h2 className="font-serif text-xl font-bold text-[var(--ink-primary)]">
+                Không gian Học viên
+              </h2>
+            </div>
+            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+              Tham gia lớp trên điện thoại hoặc máy tính, làm bài 4 dạng, lật Flashcard ôn
+              tập và tự theo dõi điểm số cùng sổ lỗi sai cá nhân.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-            Tham gia lớp trên điện thoại hoặc máy tính, làm bài 4 dạng, lật Flashcard ôn
-            tập và tự theo dõi điểm số cùng sổ lỗi sai cá nhân.
-          </p>
-          <p className="mt-4 inline-block rounded-[4px] bg-[var(--bg-desk)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)]">
-            Kích hoạt từ Module M1 &amp; M6
-          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/student"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+            >
+              <span>Vào Student Portal</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            >
+              Đăng nhập / Đăng ký
+            </Link>
+          </div>
         </section>
       </main>
 
@@ -112,7 +157,7 @@ export default function HomePage() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-line)] pt-4 text-xs text-[var(--ink-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <ClipboardCheck className="h-4 w-4 text-[var(--state-correct)]" aria-hidden="true" />
-            Module M0 — Project Foundation &amp; Test Harness
+            Module M1 — Auth &amp; Role Guard Active
           </span>
           <span className="tabular-nums">Health endpoint: /api/health</span>
         </div>

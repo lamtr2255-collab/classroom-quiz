@@ -28,7 +28,7 @@ const TEACHER_NAV_ITEMS = [
     href: '/teacher/classes',
     label: 'Lớp học',
     icon: Users,
-    badge: 'M4',
+    badge: null as string | null,
   },
 ] as const;
 

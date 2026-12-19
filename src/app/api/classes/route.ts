@@ -1,0 +1,85 @@
+import { NextResponse } from 'next/server';
+import { ZodError } from 'zod';
+import {
+  mapAuthErrorToResponse,
+  requireAuthenticated,
+  requireTeacher,
+} from '@/modules/auth';
+import {
+  ClassError,
+  createClass,
+  listStudentClasses,
+  listTeacherClasses,
+} from '@/modules/classes';
+
+function handleRouteError(error: unknown): NextResponse {
+  const authResponse = mapAuthErrorToResponse(error);
+  if (authResponse) return authResponse;
+
+  if (error instanceof ClassError) {
+    return NextResponse.json(
+      {
+        error: error.message,
+        code: error.code,
+        details: error.details,
+      },
+      { status: error.status }
+    );
+  }
+
+  if (error instanceof ZodError) {
+    return NextResponse.json(
+      {
+        error: error.issues[0]?.message ?? 'Dữ liệu đầu vào không hợp lệ.',
+        code: 'VALIDATION_ERROR',
+        details: error.issues.map((issue) => ({
+          path: issue.path.join('.'),
+          message: issue.message,
+        })),
+      },
+      { status: 400 }
+    );
+  }
+
+  return NextResponse.json(
+    { error: 'Đã xảy ra lỗi hệ thống khi xử lý lớp học.' },
+    { status: 500 }
+  );
+}
+
+export async function GET(): Promise<NextResponse> {
+  try {
+    const profile = await requireAuthenticated();
+
+    if (profile.role === 'teacher') {
+      const classes = await listTeacherClasses(profile.id);
+      return NextResponse.json({ role: 'teacher', classes }, { status: 200 });
+    }
+
+    const classes = await listStudentClasses(profile.id);
+    return NextResponse.json({ role: 'student', classes }, { status: 200 });
+  } catch (error) {
+    return handleRouteError(error);
+  }
+}
+
+export async function POST(request: Request): Promise<NextResponse> {
+  try {
+    const teacher = await requireTeacher();
+
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: 'Nội dung JSON không hợp lệ.', code: 'VALIDATION_ERROR' },
+        { status: 400 }
+      );
+    }
+
+    const classInfo = await createClass(teacher.id, body);
+    return NextResponse.json({ classInfo }, { status: 201 });
+  } catch (error) {
+    return handleRouteError(error);
+  }
+}

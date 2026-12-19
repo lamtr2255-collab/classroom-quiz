@@ -7,6 +7,26 @@ function isPathUnder(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
+function buildRedirectUrl(
+  request: NextRequest,
+  pathname: string,
+  params?: Record<string, string>
+): URL {
+  const url = request.nextUrl.clone();
+  const hostHeader = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+  if (hostHeader) {
+    url.host = hostHeader;
+  }
+  url.pathname = pathname;
+  url.search = '';
+  if (params) {
+    for (const [k, v] of Object.entries(params)) {
+      url.searchParams.set(k, v);
+    }
+  }
+  return url;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isTeacherRoute = isPathUnder(pathname, '/teacher');
@@ -15,9 +35,9 @@ export async function middleware(request: NextRequest) {
 
   if (!isSupabaseConfigured()) {
     if (isProtectedRoute) {
-      const loginUrl = new URL('/login', request.url);
-      loginUrl.searchParams.set('error', 'env_missing');
-      return NextResponse.redirect(loginUrl);
+      return NextResponse.redirect(
+        buildRedirectUrl(request, '/login', { error: 'env_missing' })
+      );
     }
     return NextResponse.next();
   }
@@ -60,9 +80,9 @@ export async function middleware(request: NextRequest) {
 
   if (isProtectedRoute) {
     if (!user) {
-      const loginUrl = new URL('/login', request.url);
-      loginUrl.searchParams.set('next', `${pathname}${search}`);
-      return redirectWithCookies(loginUrl);
+      return redirectWithCookies(
+        buildRedirectUrl(request, '/login', { next: `${pathname}${search}` })
+      );
     }
 
     const { data: profile } = await supabase
@@ -72,17 +92,17 @@ export async function middleware(request: NextRequest) {
       .maybeSingle();
 
     if (!profile) {
-      const loginUrl = new URL('/login', request.url);
-      loginUrl.searchParams.set('error', 'profile_missing');
-      return redirectWithCookies(loginUrl);
+      return redirectWithCookies(
+        buildRedirectUrl(request, '/login', { error: 'profile_missing' })
+      );
     }
 
     if (isTeacherRoute && profile.role !== 'teacher') {
-      return redirectWithCookies(new URL('/student', request.url));
+      return redirectWithCookies(buildRedirectUrl(request, '/student'));
     }
 
     if (isStudentRoute && profile.role !== 'student') {
-      return redirectWithCookies(new URL('/teacher', request.url));
+      return redirectWithCookies(buildRedirectUrl(request, '/teacher'));
     }
   }
 
@@ -95,7 +115,7 @@ export async function middleware(request: NextRequest) {
 
     if (profile) {
       const destination = profile.role === 'teacher' ? '/teacher' : '/student';
-      return redirectWithCookies(new URL(destination, request.url));
+      return redirectWithCookies(buildRedirectUrl(request, destination));
     }
   }
 

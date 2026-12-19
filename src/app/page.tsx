@@ -87,6 +87,7 @@ export default function HomePage() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href="/teacher"
+              prefetch={false}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--ink-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt)]"
             >
               <span>Vào Teacher Studio</span>
@@ -117,6 +118,7 @@ export default function HomePage() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href="/student"
+              prefetch={false}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
             >
               <span>Vào Student Portal</span>
@@ -157,7 +159,7 @@ export default function HomePage() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-line)] pt-4 text-xs text-[var(--ink-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <ClipboardCheck className="h-4 w-4 text-[var(--state-correct)]" aria-hidden="true" />
-            Module M1 — Auth &amp; Role Guard Active
+            Classroom Quiz — M0–M10 hoàn chỉnh &amp; sẵn sàng kết nối Supabase
           </span>
           <span className="tabular-nums">Health endpoint: /api/health</span>
         </div>

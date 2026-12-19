@@ -86,8 +86,8 @@ export default async function TeacherDashboardPage() {
                 <Users className="h-4 w-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
                 Lớp học &amp; Giao bài Snapshot
               </span>
-              <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
-                Module M4
+              <span className="rounded-[4px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                Sẵn sàng
               </span>
             </div>
             <p className="mt-2 text-sm text-[var(--ink-secondary)]">
@@ -95,9 +95,15 @@ export default async function TeacherDashboardPage() {
               hạn giờ và bộ Flashcard.
             </p>
           </div>
-          <p className="mt-4 border-t border-[var(--border-line)] pt-3 text-xs text-[var(--ink-muted)]">
-            Sẽ kích hoạt ở chặng Module M4.
-          </p>
+          <div className="mt-4 border-t border-[var(--border-line)] pt-3">
+            <Link
+              href="/teacher/classes"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt-dark)]"
+            >
+              <span>Quản lý lớp &amp; giao bài</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-col justify-between rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
@@ -107,8 +113,8 @@ export default async function TeacherDashboardPage() {
                 <BarChart3 className="h-4 w-4 text-[var(--accent-cobalt)]" aria-hidden="true" />
                 Ma trận tiến độ &amp; Phân tích câu sai
               </span>
-              <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
-                Module M8
+              <span className="rounded-[4px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                Sẵn sàng
               </span>
             </div>
             <p className="mt-2 text-sm text-[var(--ink-secondary)]">
@@ -116,9 +122,15 @@ export default async function TeacherDashboardPage() {
               và các từ điền sai phổ biến.
             </p>
           </div>
-          <p className="mt-4 border-t border-[var(--border-line)] pt-3 text-xs text-[var(--ink-muted)]">
-            Sẽ kích hoạt ở chặng Module M8.
-          </p>
+          <div className="mt-4 border-t border-[var(--border-line)] pt-3">
+            <Link
+              href="/teacher/classes"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt-dark)]"
+            >
+              <span>Chọn lớp để xem Ma trận tiến độ</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-col justify-between rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
@@ -131,8 +143,8 @@ export default async function TeacherDashboardPage() {
                 />
                 Xuất báo cáo Excel &amp; PDF
               </span>
-              <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
-                Module M9
+              <span className="rounded-[4px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                Sẵn sàng
               </span>
             </div>
             <p className="mt-2 text-sm text-[var(--ink-secondary)]">
@@ -140,9 +152,15 @@ export default async function TeacherDashboardPage() {
               Việt Unicode chuẩn in ấn.
             </p>
           </div>
-          <p className="mt-4 border-t border-[var(--border-line)] pt-3 text-xs text-[var(--ink-muted)]">
-            Sẽ kích hoạt ở chặng Module M9.
-          </p>
+          <div className="mt-4 border-t border-[var(--border-line)] pt-3">
+            <Link
+              href="/teacher/classes"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt-dark)]"
+            >
+              <span>Chọn lớp để xuất Excel / PDF</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

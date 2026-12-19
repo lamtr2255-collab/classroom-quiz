@@ -93,6 +93,7 @@ function formatDateTimeVi(iso: string | null): string {
   if (!iso) return 'Chưa có';
   try {
     return new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
@@ -108,6 +109,7 @@ function formatShortDateVi(iso: string | null): string {
   if (!iso) return '—';
   try {
     return new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
       day: '2-digit',
       month: '2-digit',
       hour: '2-digit',

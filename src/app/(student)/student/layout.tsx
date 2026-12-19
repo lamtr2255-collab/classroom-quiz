@@ -19,17 +19,17 @@ const STUDENT_TABS = [
     icon: Home,
   },
   {
-    href: '/student#join-class',
+    href: '/student/join',
     label: 'Vào lớp',
     icon: QrCode,
   },
   {
-    href: '/student#progress',
+    href: '/student/progress',
     label: 'Tiến độ',
     icon: BarChart3,
   },
   {
-    href: '/student#mistakes',
+    href: '/student/mistakes',
     label: 'Câu sai',
     icon: BookMarked,
   },

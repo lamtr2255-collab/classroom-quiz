@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Academic Study Desk Tokens (agent.md Section 9) */
+  --bg-desk: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7f9fc;
+  --border-line: #d6dfe9;
+  --border-strong: #b6c5d6;
+
+  --ink-primary: #13263a;
+  --ink-secondary: #4d6278;
+  --ink-muted: #6c7f93;
+
+  --accent-cobalt: #1a569e;
+  --accent-cobalt-dark: #134179;
+  --accent-cobalt-soft: #eaf2fb;
+
+  --state-correct: #147a53;
+  --state-correct-soft: #e8f6ef;
+  --state-wrong: #bd2b2b;
+  --state-wrong-soft: #fdeeee;
+  --state-warn: #b4690e;
+  --state-warn-soft: #fdf3e2;
+
+  /* Hierarchical radii */
+  --radius-sheet: 4px;
+  --radius-control: 6px;
+  --radius-card: 10px;
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-desk);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+  }
+}

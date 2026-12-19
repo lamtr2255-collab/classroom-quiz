@@ -189,3 +189,19 @@ Sau khi hoàn thành một module, Agent phải báo cáo ngắn gọn, trung th
 - **Cấm** gửi `answer_payload` xuống trình duyệt trong trạng thái học viên chưa được phép xem đáp án.
 - **Cấm** hiển thị ô nhập/hiển thị giải thích cho dạng `true_false`.
 - **Cấm** tự ý deploy lên Vercel Production trước khi Operator xác nhận duyệt.
+
+---
+
+## 9. Chuẩn Thiết kế Giao diện (UI/UX Contract)
+
+- **Phong cách:** Sổ học vụ & Phiếu ôn thi hiện đại, tách biệt rõ 2 không gian:
+  - **Teacher Studio (`/teacher`):** Desktop-first, sidebar gọn trái + vùng làm việc rộng (≤ 1200px), ưu tiên quét nhanh ma trận lớp 100 SV và tạo câu hỏi 4 dạng.
+  - **Student Portal (`/student`):** Mobile-first (`360–430px`), Bottom Navigation 4 tab đúng tầm ngón cái trên mobile, touch target tối thiểu `44px`, phiếu OMR dạng Drawer trên mobile và cột sticky phải trên desktop.
+- **CSS Design Tokens tập trung tại `src/app/globals.css`** (dễ đổi theme/màu toàn hệ thống mà không sửa logic):
+  - Nền bàn làm việc `--bg-desk: #F4F6F9` · Mặt giấy `--bg-surface: #FFFFFF` · Viền `--border-line: #D6DFE9`
+  - Mực chính `--ink-primary: #13263A` · Chữ phụ `--ink-secondary: #4D6278`
+  - Điểm nhấn `--accent-cobalt: #1A569E`
+  - Trạng thái: Đúng/Đã thuộc `--state-correct: #147A53` · Sai/Chưa nhớ `--state-wrong: #BD2B2B` · Nhớ mờ/Đánh dấu `--state-warn: #B4690E`
+- **Typography:** Tiêu đề & số điểm tổng kết dùng `Lora`; toàn bộ nội dung, câu hỏi, bảng điểm dùng `Be Vietnam Pro` (`tabular-nums` cho mọi số liệu/đồng hồ; dòng câu hỏi `max-w-[66ch]`).
+- **Cô lập Component theo 4 dạng nội dung:** Mỗi dạng tách riêng thành 1 editor (`src/components/question-editors/*`) và 1 renderer (`src/components/question-renderers/*`) để chỉnh giao diện 1 dạng không ảnh hưởng 3 dạng còn lại.
+

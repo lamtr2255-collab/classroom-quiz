@@ -642,15 +642,22 @@ export async function getStudentMistakeNotebook(
   const studentId = parsedStudent.data;
   const admin = createSupabaseAdminClient();
 
-  const { data: submittedAttemptRows, error: attemptsError } = await admin
-    .from('attempts')
-    .select(
-      'id, assignment_id, attempt_number, status, started_at, submitted_at'
-    )
-    .eq('student_id', studentId)
-    .eq('status', 'submitted');
+  const [membershipsRes, attemptsRes] = await Promise.all([
+    admin
+      .from('class_members')
+      .select('class_id')
+      .eq('student_id', studentId)
+      .eq('status', 'active'),
+    admin
+      .from('attempts')
+      .select(
+        'id, assignment_id, attempt_number, status, started_at, submitted_at'
+      )
+      .eq('student_id', studentId)
+      .eq('status', 'submitted'),
+  ]);
 
-  if (attemptsError) {
+  if (membershipsRes.error || attemptsRes.error) {
     throw new StudentProgressError(
       'DATABASE_ERROR',
       'Không thể tải lịch sử nộp bài cho sổ lỗi sai.',
@@ -658,8 +665,11 @@ export async function getStudentMistakeNotebook(
     );
   }
 
-  const submittedAttempts = submittedAttemptRows ?? [];
-  if (submittedAttempts.length === 0) {
+  const activeClassIdSet = new Set(
+    (membershipsRes.data ?? []).map((row) => row.class_id)
+  );
+  const submittedAttempts = attemptsRes.data ?? [];
+  if (activeClassIdSet.size === 0 || submittedAttempts.length === 0) {
     return {
       mistakes: [],
       totalMistakes: 0,
@@ -674,7 +684,7 @@ export async function getStudentMistakeNotebook(
 
   const { data: assignmentRows, error: assignmentsError } = await admin
     .from('assignments')
-    .select('id, class_id, title, show_answer_policy, due_at')
+    .select('id, class_id, title, show_answer_policy, due_at, is_published')
     .in('id', assignmentIds);
 
   if (assignmentsError) {
@@ -689,10 +699,13 @@ export async function getStudentMistakeNotebook(
     (assignmentRows ?? []).map((row) => [row.id, row])
   );
 
-  // Security gate: keep ONLY submitted attempts where answers are currently revealed
+  // Security gate: keep ONLY submitted attempts for published assignments in active classes
+  // where answers are currently revealed
   const revealedAttempts = submittedAttempts.filter((attempt) => {
     const assignment = assignmentById.get(attempt.assignment_id);
     if (!assignment) return false;
+    if (!assignment.is_published) return false;
+    if (!activeClassIdSet.has(assignment.class_id)) return false;
     return shouldRevealAnswers(
       assignment.show_answer_policy,
       attempt.status,
@@ -936,10 +949,10 @@ export async function checkMistakePracticeAnswer(
     );
   }
 
-  // Step 2: Check assignment reveal policy BEFORE verifying/grading
+  // Step 2: Check assignment publication, active membership & reveal policy BEFORE verifying/grading
   const { data: assignmentRow, error: assignmentError } = await admin
     .from('assignments')
-    .select('id, show_answer_policy, due_at')
+    .select('id, class_id, show_answer_policy, due_at, is_published')
     .eq('id', itemRow.assignment_id)
     .maybeSingle();
 
@@ -956,6 +969,38 @@ export async function checkMistakePracticeAnswer(
       'MISTAKE_NOT_FOUND',
       'Không tìm thấy bài tập chứa câu hỏi này.',
       404
+    );
+  }
+
+  if (!assignmentRow.is_published) {
+    throw new StudentProgressError(
+      'FORBIDDEN',
+      'Bài tập này chưa được phát hành hoặc đã bị ẩn.',
+      403
+    );
+  }
+
+  const { data: membershipRow, error: membershipError } = await admin
+    .from('class_members')
+    .select('status')
+    .eq('class_id', assignmentRow.class_id)
+    .eq('student_id', studentId)
+    .eq('status', 'active')
+    .maybeSingle();
+
+  if (membershipError) {
+    throw new StudentProgressError(
+      'DATABASE_ERROR',
+      'Không thể xác minh quyền thành viên lớp học.',
+      500
+    );
+  }
+
+  if (!membershipRow) {
+    throw new StudentProgressError(
+      'FORBIDDEN',
+      'Bạn không còn là thành viên đang hoạt động của lớp học này.',
+      403
     );
   }
 

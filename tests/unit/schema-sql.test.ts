@@ -323,6 +323,33 @@ describe('M2 SQL Migrations — 0003_grading_and_progress_rpc.sql', () => {
   });
 });
 
+describe('P0 Security Hardening — 0006_security_p0_rpc_hardening.sql', () => {
+  const sql = readMigration('0006_security_p0_rpc_hardening.sql');
+  const clean = stripSqlComments(sql);
+
+  it('hardens submit_graded_attempt with is_published, active class_members, and due_at checks', () => {
+    const fn = extractFunctionBlock(sql, 'submit_graded_attempt');
+    expect(fn).toMatch(/security\s+definer/i);
+    expect(fn).toMatch(/set\s+search_path\s*=\s*public/i);
+    expect(fn).toMatch(/\bfor\s+update\b/i);
+    expect(fn).toMatch(/\bis_published\b/i);
+    expect(fn).toMatch(/ASSIGNMENT_NOT_PUBLISHED/);
+    expect(fn).toMatch(/from\s+public\.class_members\s+cm/i);
+    expect(fn).toMatch(/cm\.status\s*=\s*'active'/i);
+    expect(fn).toMatch(/NOT_ENROLLED/);
+    expect(fn).toMatch(/\bdue_at\b/i);
+    expect(fn).toMatch(/ASSIGNMENT_PAST_DUE/);
+    expect(fn).toMatch(/ATTEMPT_TIME_EXPIRED/);
+
+    expect(clean).toMatch(
+      /revoke\s+all\s+on\s+function\s+public\.submit_graded_attempt\s*\([\s\S]*?\)\s+from\s+public\s*,\s*anon\s*,\s*authenticated\s*;/i
+    );
+    expect(clean).toMatch(
+      /grant\s+execute\s+on\s+function\s+public\.submit_graded_attempt\s*\([\s\S]*?\)\s+to\s+service_role\s*;/i
+    );
+  });
+});
+
 describe('M2 TypeScript Database Contract — src/lib/supabase/database.types.ts', () => {
   it('matches all 9 tables, 8 enums, and both RPC signatures with @supabase/supabase-js', () => {
     // Compile-time structural contract assertions (verified by tsc --noEmit)

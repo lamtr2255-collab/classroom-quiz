@@ -18,12 +18,15 @@ import {
   computeAttemptDeadlineIso,
   flipFlashcard,
   flipFlashcardSchema,
+  getAttemptState,
+  isAssignmentPastDue,
   isAttemptDeadlineExceeded,
   mapRpcSubmissionError,
   reviewFlashcardSchema,
   sanitizeRevealedExplanation,
   shouldRevealAnswers,
   startAttemptSchema,
+  startOrResumeAssignmentSession,
   submitAttemptAnswers,
   submitAttemptSchema,
 } from '@/modules/attempts';
@@ -173,6 +176,40 @@ describe('computeAttemptDeadlineIso & isAttemptDeadlineExceeded', () => {
   });
 });
 
+describe('isAssignmentPastDue', () => {
+  const dueAt = '2026-12-20T10:00:00.000Z';
+
+  it('returns false when dueAt is null', () => {
+    expect(isAssignmentPastDue(null, new Date('2030-01-01T00:00:00.000Z'))).toBe(
+      false
+    );
+  });
+
+  it('enforces exact boundary and optional grace window', () => {
+    expect(
+      isAssignmentPastDue(dueAt, new Date('2026-12-20T09:59:59.000Z'), 0)
+    ).toBe(false);
+    expect(
+      isAssignmentPastDue(dueAt, new Date('2026-12-20T10:00:00.000Z'), 0)
+    ).toBe(false);
+    expect(
+      isAssignmentPastDue(dueAt, new Date('2026-12-20T10:00:01.000Z'), 0)
+    ).toBe(true);
+    expect(
+      isAssignmentPastDue(dueAt, new Date('2026-12-20T10:00:15.000Z'), 15)
+    ).toBe(false);
+    expect(
+      isAssignmentPastDue(dueAt, new Date('2026-12-20T10:00:16.000Z'), 15)
+    ).toBe(true);
+  });
+
+  it('fails closed (returns true) on malformed dueAt timestamp', () => {
+    expect(
+      isAssignmentPastDue('invalid-due-date', new Date('2026-12-20T08:00:00.000Z'))
+    ).toBe(true);
+  });
+});
+
 describe('mapRpcSubmissionError', () => {
   it('maps ATTEMPT_ALREADY_SUBMITTED to HTTP 409', () => {
     const mapped = mapRpcSubmissionError('ATTEMPT_ALREADY_SUBMITTED');
@@ -184,6 +221,21 @@ describe('mapRpcSubmissionError', () => {
     const mapped = mapRpcSubmissionError('ATTEMPT_TIME_EXPIRED');
     expect(mapped.code).toBe('ATTEMPT_TIME_EXPIRED');
     expect(mapped.status).toBe(409);
+  });
+
+  it('maps ASSIGNMENT_PAST_DUE, NOT_ENROLLED, and ASSIGNMENT_NOT_PUBLISHED', () => {
+    expect(mapRpcSubmissionError('ASSIGNMENT_PAST_DUE')).toMatchObject({
+      code: 'ASSIGNMENT_PAST_DUE',
+      status: 409,
+    });
+    expect(mapRpcSubmissionError('NOT_ENROLLED')).toMatchObject({
+      code: 'NOT_ENROLLED',
+      status: 403,
+    });
+    expect(mapRpcSubmissionError('ASSIGNMENT_NOT_PUBLISHED')).toMatchObject({
+      code: 'ASSIGNMENT_NOT_PUBLISHED',
+      status: 403,
+    });
   });
 
   it('maps ATTEMPT_NOT_OPEN to HTTP 409', () => {
@@ -355,6 +407,22 @@ describe('server service security invariants (mocked Supabase admin)', () => {
           }),
         };
       }
+      if (table === 'class_members') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  maybeSingle: vi.fn().mockResolvedValue({
+                    data: { status: 'active' },
+                    error: null,
+                  }),
+                }),
+              }),
+            }),
+          }),
+        };
+      }
       return {
         select: vi.fn().mockReturnValue({
           eq: vi.fn().mockReturnValue({
@@ -434,6 +502,22 @@ describe('server service security invariants (mocked Supabase admin)', () => {
           }),
         };
       }
+      if (table === 'class_members') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  maybeSingle: vi.fn().mockResolvedValue({
+                    data: { status: 'active' },
+                    error: null,
+                  }),
+                }),
+              }),
+            }),
+          }),
+        };
+      }
       if (table === 'assignment_items') {
         return {
           select: vi.fn().mockReturnValue({
@@ -487,6 +571,240 @@ describe('server service security invariants (mocked Supabase admin)', () => {
       code: 'ATTEMPT_TIME_EXPIRED',
       status: 409,
     });
+  });
+
+  it('blocks removed student (NOT_ENROLLED 403) from submitting or viewing attempt answers', async () => {
+    const buildRemovedStudentMock = (attemptStatus: 'in_progress' | 'submitted') =>
+      vi.fn((table: string) => {
+        if (table === 'attempts') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                maybeSingle: vi.fn().mockResolvedValue({
+                  data: {
+                    id: VALID_UUID_1,
+                    assignment_id: VALID_UUID_2,
+                    student_id: VALID_UUID_3,
+                    attempt_number: 1,
+                    status: attemptStatus,
+                    started_at: new Date().toISOString(),
+                    submitted_at: attemptStatus === 'submitted' ? new Date().toISOString() : null,
+                    score_10: attemptStatus === 'submitted' ? 8 : null,
+                    earned_points: 0,
+                    max_points: 1,
+                    correct_count: 0,
+                    total_count: 1,
+                    time_spent_sec: 0,
+                  },
+                  error: null,
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === 'assignments') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                maybeSingle: vi.fn().mockResolvedValue({
+                  data: {
+                    id: VALID_UUID_2,
+                    class_id: VALID_UUID_2,
+                    teacher_id: VALID_UUID_2,
+                    title: 'Đề thi',
+                    description: '',
+                    mode: 'exam',
+                    time_limit_min: 30,
+                    max_attempts: 1,
+                    due_at: null,
+                    show_answer_policy: 'after_submit',
+                    is_published: true,
+                    created_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                  },
+                  error: null,
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === 'class_members') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  eq: vi.fn().mockReturnValue({
+                    maybeSingle: vi.fn().mockResolvedValue({
+                      data: null,
+                      error: null,
+                    }),
+                  }),
+                }),
+              }),
+            }),
+          };
+        }
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({
+                data: { id: VALID_UUID_2, name: 'Lớp 12A1', subject: 'Toán' },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      });
+
+    mocks.createSupabaseAdminClient.mockReturnValue({
+      from: buildRemovedStudentMock('in_progress'),
+    });
+    await expect(
+      submitAttemptAnswers(VALID_UUID_3, VALID_UUID_1, { responses: {} })
+    ).rejects.toMatchObject({ code: 'NOT_ENROLLED', status: 403 });
+
+    mocks.createSupabaseAdminClient.mockReturnValue({
+      from: buildRemovedStudentMock('submitted'),
+    });
+    await expect(getAttemptState(VALID_UUID_3, VALID_UUID_1)).rejects.toMatchObject({
+      code: 'NOT_ENROLLED',
+      status: 403,
+    });
+  });
+
+  it('blocks unpublished assignment (403) and past-due assignment (409) on submit and start', async () => {
+    const buildAssignmentMock = (overrides: {
+      is_published: boolean;
+      due_at: string | null;
+    }) =>
+      vi.fn((table: string) => {
+        if (table === 'attempts') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                maybeSingle: vi.fn().mockResolvedValue({
+                  data: {
+                    id: VALID_UUID_1,
+                    assignment_id: VALID_UUID_2,
+                    student_id: VALID_UUID_3,
+                    attempt_number: 1,
+                    status: 'in_progress',
+                    started_at: new Date().toISOString(),
+                    submitted_at: null,
+                    score_10: null,
+                    earned_points: 0,
+                    max_points: 1,
+                    correct_count: 0,
+                    total_count: 1,
+                    time_spent_sec: 0,
+                  },
+                  error: null,
+                }),
+                eq: vi.fn().mockReturnValue({
+                  order: vi.fn().mockResolvedValue({ data: [], error: null }),
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === 'assignments') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                maybeSingle: vi.fn().mockResolvedValue({
+                  data: {
+                    id: VALID_UUID_2,
+                    class_id: VALID_UUID_2,
+                    teacher_id: VALID_UUID_2,
+                    title: 'Đề thi quá hạn',
+                    description: '',
+                    mode: 'exam',
+                    time_limit_min: 30,
+                    max_attempts: 1,
+                    due_at: overrides.due_at,
+                    show_answer_policy: 'after_submit',
+                    is_published: overrides.is_published,
+                    created_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                  },
+                  error: null,
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === 'class_members') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  eq: vi.fn().mockReturnValue({
+                    maybeSingle: vi.fn().mockResolvedValue({
+                      data: { status: 'active' },
+                      error: null,
+                    }),
+                  }),
+                }),
+              }),
+            }),
+          };
+        }
+        if (table === 'assignment_items') {
+          return {
+            select: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                order: vi.fn().mockResolvedValue({
+                  data: [
+                    {
+                      id: VALID_UUID_2,
+                      assignment_id: VALID_UUID_2,
+                      order_index: 0,
+                      points: 1,
+                      item_type: 'true_false',
+                      prompt_snapshot: '2 là số nguyên tố.',
+                      public_payload_snapshot: {},
+                    },
+                  ],
+                  error: null,
+                }),
+              }),
+            }),
+          };
+        }
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({
+                data: { id: VALID_UUID_2, name: 'Lớp 12A1', subject: 'Toán' },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      });
+
+    // Unpublished assignment blocked on submit
+    mocks.createSupabaseAdminClient.mockReturnValue({
+      from: buildAssignmentMock({ is_published: false, due_at: null }),
+    });
+    await expect(
+      submitAttemptAnswers(VALID_UUID_3, VALID_UUID_1, { responses: {} })
+    ).rejects.toMatchObject({ code: 'ASSIGNMENT_NOT_PUBLISHED', status: 403 });
+
+    // Past-due assignment blocked on submit and start
+    const pastDueIso = '2020-01-01T00:00:00.000Z';
+    mocks.createSupabaseAdminClient.mockReturnValue({
+      from: buildAssignmentMock({ is_published: true, due_at: pastDueIso }),
+    });
+    await expect(
+      submitAttemptAnswers(VALID_UUID_3, VALID_UUID_1, { responses: {} })
+    ).rejects.toMatchObject({ code: 'ASSIGNMENT_PAST_DUE', status: 409 });
+
+    await expect(
+      startOrResumeAssignmentSession(VALID_UUID_3, {
+        assignmentId: VALID_UUID_2,
+      })
+    ).rejects.toMatchObject({ code: 'ASSIGNMENT_PAST_DUE', status: 409 });
   });
 });
 

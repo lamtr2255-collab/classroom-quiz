@@ -210,4 +210,14 @@ describe('M10 security & architectural audit', () => {
     expect(configContent).toContain('Strict-Transport-Security');
     expect(configContent).toContain('Content-Security-Policy');
   });
+
+  it('forbids trusting x-forwarded-host or raw host header overrides in middleware redirects', () => {
+    const middlewareContent = fs.readFileSync(
+      path.join(SRC_ROOT, 'middleware.ts'),
+      'utf8'
+    );
+    expect(middlewareContent).not.toMatch(/x-forwarded-host/i);
+    expect(middlewareContent).not.toMatch(/\.headers\.get\(\s*['"]host['"]\s*\)/i);
+    expect(middlewareContent).not.toMatch(/url\.host\s*=/);
+  });
 });

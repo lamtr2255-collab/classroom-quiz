@@ -37,6 +37,7 @@ import type { Json, Tables } from '@/lib/supabase/database.types';
 import {
   DEFAULT_SUBMISSION_GRACE_SECONDS,
   computeAttemptDeadlineIso,
+  isAssignmentPastDue,
   isAttemptDeadlineExceeded,
   mapRpcSubmissionError,
   sanitizeRevealedExplanation,
@@ -552,58 +553,6 @@ async function verifyStudentEnrolledInPublishedAssignment(
   };
 }
 
-async function loadPublicAssignmentSummary(
-  assignmentId: string
-): Promise<{
-  assignment: PublicAssignmentSummary;
-  rawAssignment: AssignmentRow;
-}> {
-  const admin = createSupabaseAdminClient();
-
-  const { data: assignmentRow, error: assignmentError } = await admin
-    .from('assignments')
-    .select(
-      'id, class_id, teacher_id, title, description, mode, time_limit_min, max_attempts, due_at, show_answer_policy, is_published, created_at, updated_at'
-    )
-    .eq('id', assignmentId)
-    .maybeSingle();
-
-  if (assignmentError) {
-    throw new AttemptError(
-      'DATABASE_ERROR',
-      'Không thể tải thông tin bài tập.',
-      500
-    );
-  }
-
-  if (!assignmentRow) {
-    throw new AttemptError('NOT_FOUND', 'Không tìm thấy bài tập.', 404);
-  }
-
-  const { data: classRow } = await admin
-    .from('classes')
-    .select('id, name, subject')
-    .eq('id', assignmentRow.class_id)
-    .maybeSingle();
-
-  return {
-    rawAssignment: assignmentRow,
-    assignment: {
-      id: assignmentRow.id,
-      classId: assignmentRow.class_id,
-      className: classRow?.name ?? 'Lớp học',
-      subject: classRow?.subject ?? '',
-      title: assignmentRow.title,
-      description: assignmentRow.description,
-      mode: assignmentRow.mode,
-      timeLimitMin: assignmentRow.time_limit_min,
-      maxAttempts: assignmentRow.max_attempts,
-      dueAt: assignmentRow.due_at,
-      showAnswerPolicy: assignmentRow.show_answer_policy,
-    },
-  };
-}
-
 async function loadFlashcardProgressBundle(
   studentId: string,
   flashcardItemIds: readonly string[],
@@ -741,12 +690,18 @@ export async function startOrResumeAssignmentSession(
   if (openIndex !== -1) {
     const openAttempt = attempts[openIndex];
     if (openAttempt) {
-      const expired = isAttemptDeadlineExceeded(
-        openAttempt.started_at,
-        assignment.timeLimitMin,
-        now,
-        DEFAULT_SUBMISSION_GRACE_SECONDS
-      );
+      const expired =
+        isAttemptDeadlineExceeded(
+          openAttempt.started_at,
+          assignment.timeLimitMin,
+          now,
+          DEFAULT_SUBMISSION_GRACE_SECONDS
+        ) ||
+        isAssignmentPastDue(
+          assignment.dueAt,
+          now,
+          DEFAULT_SUBMISSION_GRACE_SECONDS
+        );
 
       if (!expired) {
         const previousAttempts = attempts
@@ -789,6 +744,15 @@ export async function startOrResumeAssignmentSession(
         attempts[openIndex] = { ...openAttempt, status: 'expired' };
       }
     }
+  }
+
+  // Enforce assignment due_at before creating a new attempt
+  if (isAssignmentPastDue(assignment.dueAt, now, 0)) {
+    throw new AttemptError(
+      'ASSIGNMENT_PAST_DUE',
+      'Bài tập đã quá hạn nộp, không thể bắt đầu lượt làm bài mới.',
+      409
+    );
   }
 
   // Enforce max_attempts before creating a new attempt
@@ -941,7 +905,8 @@ export async function getAttemptState(
     );
   }
 
-  const { assignment } = await loadPublicAssignmentSummary(
+  const { assignment } = await verifyStudentEnrolledInPublishedAssignment(
+    studentId,
     attemptRow.assignment_id
   );
 
@@ -951,12 +916,17 @@ export async function getAttemptState(
 
   if (
     effectiveAttempt.status === 'in_progress' &&
-    isAttemptDeadlineExceeded(
+    (isAttemptDeadlineExceeded(
       effectiveAttempt.started_at,
       assignment.timeLimitMin,
       now,
       DEFAULT_SUBMISSION_GRACE_SECONDS
-    )
+    ) ||
+      isAssignmentPastDue(
+        assignment.dueAt,
+        now,
+        DEFAULT_SUBMISSION_GRACE_SECONDS
+      ))
   ) {
     const { data: expiredRow } = await admin
       .from('attempts')
@@ -1137,7 +1107,8 @@ export async function checkSinglePracticeItem(
     );
   }
 
-  const { assignment } = await loadPublicAssignmentSummary(
+  const { assignment } = await verifyStudentEnrolledInPublishedAssignment(
+    studentId,
     attemptRow.assignment_id
   );
 
@@ -1152,11 +1123,26 @@ export async function checkSinglePracticeItem(
     );
   }
 
+  const now = new Date();
+  if (
+    isAssignmentPastDue(
+      assignment.dueAt,
+      now,
+      DEFAULT_SUBMISSION_GRACE_SECONDS
+    )
+  ) {
+    throw new AttemptError(
+      'ASSIGNMENT_PAST_DUE',
+      'Bài tập đã quá hạn nộp.',
+      409
+    );
+  }
+
   if (
     isAttemptDeadlineExceeded(
       attemptRow.started_at,
       assignment.timeLimitMin,
-      new Date(),
+      now,
       DEFAULT_SUBMISSION_GRACE_SECONDS
     )
   ) {
@@ -1288,9 +1274,24 @@ export async function submitAttemptAnswers(
     );
   }
 
-  const { assignment } = await loadPublicAssignmentSummary(
+  const { assignment } = await verifyStudentEnrolledInPublishedAssignment(
+    studentId,
     attemptRow.assignment_id
   );
+
+  if (
+    isAssignmentPastDue(
+      assignment.dueAt,
+      new Date(),
+      DEFAULT_SUBMISSION_GRACE_SECONDS
+    )
+  ) {
+    throw new AttemptError(
+      'ASSIGNMENT_PAST_DUE',
+      'Bài tập đã quá hạn nộp theo đồng hồ máy chủ.',
+      409
+    );
+  }
 
   const { data: fullRows, error: itemsError } = await admin
     .from('assignment_items')

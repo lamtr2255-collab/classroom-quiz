@@ -1,5 +1,8 @@
 import type { ClassProgressAnalytics } from '@/modules/teacher-analytics';
-import { buildClassReportExcelBuffer } from './excel-builder';
+import {
+  buildClassReportExcelBuffer,
+  sanitizeExcelCellValue,
+} from './excel-builder';
 import { buildClassReportPdfBuffer } from './pdf-builder';
 import {
   REPORT_FORMATS,
@@ -17,6 +20,7 @@ export {
   REPORT_MIME_TYPES,
   buildClassReportExcelBuffer,
   buildClassReportPdfBuffer,
+  sanitizeExcelCellValue,
   buildContentDispositionHeader,
   buildSafeReportFilename,
   reportClassIdSchema,

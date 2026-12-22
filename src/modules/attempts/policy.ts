@@ -102,6 +102,35 @@ export function isAttemptDeadlineExceeded(
 }
 
 /**
+ * Checks whether an assignment has passed its `due_at` deadline (+ optional grace window).
+ * Fails closed (`true`) when `dueAt` is non-null but malformed.
+ */
+export function isAssignmentPastDue(
+  dueAt: string | null,
+  now: Date = new Date(),
+  graceSeconds: number = 0
+): boolean {
+  if (dueAt === null) {
+    return false;
+  }
+
+  const dueMs = new Date(dueAt).getTime();
+  if (Number.isNaN(dueMs)) {
+    return true;
+  }
+
+  const nowMs = now.getTime();
+  if (Number.isNaN(nowMs)) {
+    return false;
+  }
+
+  const safeGraceSec = Number.isFinite(graceSeconds)
+    ? Math.max(0, graceSeconds)
+    : 0;
+  return nowMs > dueMs + safeGraceSec * 1000;
+}
+
+/**
  * Domain invariant (agent.md Section 2 & 8):
  * `true_false` and `flashcard` items NEVER expose an explanation string,
  * regardless of whatever value might exist in storage.
@@ -145,6 +174,30 @@ export function mapRpcSubmissionError(
       code: 'ATTEMPT_TIME_EXPIRED',
       status: 409,
       message: 'Đã hết thời gian làm bài theo đồng hồ máy chủ.',
+    };
+  }
+
+  if (msg.includes('ASSIGNMENT_PAST_DUE')) {
+    return {
+      code: 'ASSIGNMENT_PAST_DUE',
+      status: 409,
+      message: 'Bài tập đã quá hạn nộp theo đồng hồ máy chủ.',
+    };
+  }
+
+  if (msg.includes('NOT_ENROLLED')) {
+    return {
+      code: 'NOT_ENROLLED',
+      status: 403,
+      message: 'Bạn không còn là thành viên đang hoạt động của lớp học này.',
+    };
+  }
+
+  if (msg.includes('ASSIGNMENT_NOT_PUBLISHED')) {
+    return {
+      code: 'ASSIGNMENT_NOT_PUBLISHED',
+      status: 403,
+      message: 'Bài tập này chưa được giảng viên mở hoặc đã bị ẩn.',
     };
   }
 

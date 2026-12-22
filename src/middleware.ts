@@ -13,10 +13,6 @@ function buildRedirectUrl(
   params?: Record<string, string>
 ): URL {
   const url = request.nextUrl.clone();
-  const hostHeader = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  if (hostHeader) {
-    url.host = hostHeader;
-  }
   url.pathname = pathname;
   url.search = '';
   if (params) {

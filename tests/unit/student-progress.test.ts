@@ -17,6 +17,7 @@ import {
   computeStudentProgressOverview,
   countMistakesByType,
   extractStudentMistakes,
+  getStudentMistakeNotebook,
   resolveItemTopic,
   type MistakeItemSnapshotInput,
   type ProgressAttemptInput,
@@ -798,9 +799,19 @@ describe('checkMistakePracticeAnswer (server security & grading invariants)', ()
   function mockCheckDb(options: {
     itemRow: Record<string, unknown> | null;
     assignmentRow?: Record<string, unknown> | null;
+    isActiveMember?: boolean;
     submittedAttempts?: Array<{ id: string }>;
     wrongAnswers?: Array<{ id: string }>;
   }) {
+    const isActiveMember = options.isActiveMember ?? true;
+    const normalizedAssignmentRow = options.assignmentRow
+      ? {
+          class_id: '77777777-7777-4777-8777-777777777777',
+          is_published: true,
+          ...options.assignmentRow,
+        }
+      : null;
+
     const from = vi.fn((table: string) => {
       if (table === 'assignment_items') {
         return {
@@ -819,8 +830,24 @@ describe('checkMistakePracticeAnswer (server security & grading invariants)', ()
           select: vi.fn().mockReturnValue({
             eq: vi.fn().mockReturnValue({
               maybeSingle: vi.fn().mockResolvedValue({
-                data: options.assignmentRow ?? null,
+                data: normalizedAssignmentRow,
                 error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === 'class_members') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              eq: vi.fn().mockReturnValue({
+                eq: vi.fn().mockReturnValue({
+                  maybeSingle: vi.fn().mockResolvedValue({
+                    data: isActiveMember ? { status: 'active' } : null,
+                    error: null,
+                  }),
+                }),
               }),
             }),
           }),
@@ -1009,6 +1036,108 @@ describe('checkMistakePracticeAnswer (server security & grading invariants)', ()
       expect(result.blankResults).toHaveLength(1);
       expect(result.blankResults[0]?.isCorrect).toBe(true);
     }
+  });
+
+  it('blocks removed student or unpublished assignment with 403 FORBIDDEN in checkMistakePracticeAnswer', async () => {
+    mockCheckDb({
+      itemRow: {
+        id: ITEM_ID_1,
+        assignment_id: ASSIGNMENT_ID_1,
+        points: 1,
+        item_type: 'mcq',
+        prompt_snapshot: 'Câu hỏi',
+        public_payload_snapshot: { options: ['A', 'B', 'C', 'D'] },
+        answer_payload_snapshot: { correct_index: 1 },
+        explanation_snapshot: 'Giải thích',
+      },
+      assignmentRow: {
+        id: ASSIGNMENT_ID_1,
+        show_answer_policy: 'after_submit',
+        due_at: null,
+        is_published: true,
+      },
+      isActiveMember: false,
+      submittedAttempts: [{ id: ATTEMPT_ID_1 }],
+      wrongAnswers: [{ id: 'wrong-1' }],
+    });
+
+    await expect(
+      checkMistakePracticeAnswer(STUDENT_ID, ITEM_ID_1, {
+        itemType: 'mcq',
+        selectedIndex: 1,
+      })
+    ).rejects.toMatchObject({ code: 'FORBIDDEN', status: 403 });
+
+    mockCheckDb({
+      itemRow: {
+        id: ITEM_ID_1,
+        assignment_id: ASSIGNMENT_ID_1,
+        points: 1,
+        item_type: 'mcq',
+        prompt_snapshot: 'Câu hỏi',
+        public_payload_snapshot: { options: ['A', 'B', 'C', 'D'] },
+        answer_payload_snapshot: { correct_index: 1 },
+        explanation_snapshot: 'Giải thích',
+      },
+      assignmentRow: {
+        id: ASSIGNMENT_ID_1,
+        show_answer_policy: 'after_submit',
+        due_at: null,
+        is_published: false,
+      },
+      isActiveMember: true,
+      submittedAttempts: [{ id: ATTEMPT_ID_1 }],
+      wrongAnswers: [{ id: 'wrong-1' }],
+    });
+
+    await expect(
+      checkMistakePracticeAnswer(STUDENT_ID, ITEM_ID_1, {
+        itemType: 'mcq',
+        selectedIndex: 1,
+      })
+    ).rejects.toMatchObject({ code: 'FORBIDDEN', status: 403 });
+  });
+
+  it('returns empty mistake notebook when student has no active class memberships', async () => {
+    const from = vi.fn((table: string) => {
+      if (table === 'class_members') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              eq: vi.fn().mockResolvedValue({ data: [], error: null }),
+            }),
+          }),
+        };
+      }
+      if (table === 'attempts') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              eq: vi.fn().mockResolvedValue({
+                data: [
+                  {
+                    id: ATTEMPT_ID_1,
+                    assignment_id: ASSIGNMENT_ID_1,
+                    attempt_number: 1,
+                    status: 'submitted',
+                    started_at: '2026-12-20T08:00:00.000Z',
+                    submitted_at: '2026-12-20T08:10:00.000Z',
+                  },
+                ],
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      throw new Error(`Unexpected table queried: ${table}`);
+    });
+
+    mocks.createSupabaseAdminClient.mockReturnValue({ from });
+
+    const notebook = await getStudentMistakeNotebook(STUDENT_ID);
+    expect(notebook.totalMistakes).toBe(0);
+    expect(notebook.mistakes).toEqual([]);
   });
 });
 

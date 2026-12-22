@@ -17,6 +17,22 @@ const COLOR_MUTED_TEXT = 'FF4D6278';
 
 const FONT_NAME = 'Calibri';
 
+const FORMULA_INJECTION_RE = /^[\s\u0000-\u001F]*[=+\-@\t\r]/;
+
+/**
+ * Neutralizes Excel / Spreadsheet Formula Injection (CSV/DDE Injection).
+ * Prefixes any string starting with (or having leading whitespace/control chars before)
+ * `=`, `+`, `-`, `@`, `\t`, or `\r` with a single quote (`'`) so spreadsheets treat it
+ * strictly as literal text.
+ */
+export function sanitizeExcelCellValue(value: string): string {
+  if (value.length === 0) return value;
+  if (FORMULA_INJECTION_RE.test(value)) {
+    return `'${value}`;
+  }
+  return value;
+}
+
 const THIN_BORDER: Partial<ExcelJS.Borders> = {
   top: { style: 'thin', color: { argb: COLOR_BORDER } },
   left: { style: 'thin', color: { argb: COLOR_BORDER } },
@@ -150,10 +166,13 @@ function buildOverviewSheet(
   sheet.getRow(3).height = 24;
 
   const metadataRows: Array<[string, string]> = [
-    ['Tên lớp', analytics.classInfo.name],
-    ['Môn học', analytics.classInfo.subject || 'Chưa cập nhật'],
-    ['Mã lớp', analytics.classInfo.joinCode],
-    ['Giảng viên', analytics.classInfo.teacherName],
+    ['Tên lớp', sanitizeExcelCellValue(analytics.classInfo.name)],
+    [
+      'Môn học',
+      sanitizeExcelCellValue(analytics.classInfo.subject || 'Chưa cập nhật'),
+    ],
+    ['Mã lớp', sanitizeExcelCellValue(analytics.classInfo.joinCode)],
+    ['Giảng viên', sanitizeExcelCellValue(analytics.classInfo.teacherName)],
     ['Ngày xuất báo cáo', formatVietnameseDateTime(analytics.generatedAt)],
   ];
 
@@ -310,7 +329,9 @@ function buildScoreboardSheet(
     'Hoàn thành',
     'Tỷ lệ (%)',
     'Điểm TB (thang 10)',
-    ...gradableAssignments.map((assignment) => assignment.title),
+    ...gradableAssignments.map((assignment) =>
+      sanitizeExcelCellValue(assignment.title)
+    ),
   ];
 
   sheet.columns = [
@@ -352,9 +373,9 @@ function buildScoreboardSheet(
 
     const rowValues: Array<number | string> = [
       index + 1,
-      student.fullName,
-      student.studentCode ?? '—',
-      student.email,
+      sanitizeExcelCellValue(student.fullName),
+      sanitizeExcelCellValue(student.studentCode ?? '—'),
+      sanitizeExcelCellValue(student.email),
       `${student.completedAssignments}/${student.totalPublishedAssignments}`,
       student.completionPercent,
       student.averageBestScore10 !== null
@@ -432,7 +453,9 @@ function buildFlashcardSheet(
     'Thẻ đã thuộc',
     'Tổng số thẻ',
     'Tỷ lệ thuộc (%)',
-    ...flashcardAssignments.map((assignment) => assignment.title),
+    ...flashcardAssignments.map((assignment) =>
+      sanitizeExcelCellValue(assignment.title)
+    ),
   ];
 
   sheet.columns = [
@@ -474,8 +497,8 @@ function buildFlashcardSheet(
 
     const row = sheet.addRow([
       index + 1,
-      student.fullName,
-      student.studentCode ?? '—',
+      sanitizeExcelCellValue(student.fullName),
+      sanitizeExcelCellValue(student.studentCode ?? '—'),
       student.flashcardMasteredTotal,
       student.flashcardTotal,
       student.flashcardMasteryPercent,
@@ -554,14 +577,21 @@ function buildItemAnalysisSheet(
   analytics.itemAnalysis.forEach((item, index) => {
     const wrongFillBlankSummary =
       item.itemType === 'fill_blank'
-        ? formatTopWrongFillBlankAnswers(item.topWrongFillBlankAnswers)
+        ? sanitizeExcelCellValue(
+            formatTopWrongFillBlankAnswers(
+              item.topWrongFillBlankAnswers.map((entry) => ({
+                ...entry,
+                sampleRawText: sanitizeExcelCellValue(entry.sampleRawText),
+              }))
+            )
+          )
         : '—';
 
     const row = sheet.addRow([
       index + 1,
-      item.assignmentTitle,
+      sanitizeExcelCellValue(item.assignmentTitle),
       formatItemTypeLabel(item.itemType),
-      item.promptSnapshot,
+      sanitizeExcelCellValue(item.promptSnapshot),
       item.totalAttempts,
       item.correctCount,
       item.wrongCount,
@@ -601,7 +631,9 @@ export async function buildClassReportExcelBuffer(
 ): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'Classroom Quiz';
-  workbook.lastModifiedBy = analytics.classInfo.teacherName || 'Classroom Quiz';
+  workbook.lastModifiedBy = sanitizeExcelCellValue(
+    analytics.classInfo.teacherName || 'Classroom Quiz'
+  );
 
   const generatedDate = new Date(analytics.generatedAt);
   workbook.created = Number.isNaN(generatedDate.getTime())

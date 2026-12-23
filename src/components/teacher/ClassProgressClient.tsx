@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -1394,24 +1395,35 @@ export function ClassProgressClient({
           >
             {/* Drawer Header */}
             <div className="flex items-start justify-between gap-3 border-b border-[var(--border-line)] bg-[var(--bg-subtle)] px-5 py-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
-                  <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Hồ sơ học viên</span>
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[var(--accent-cobalt)]/35 bg-[var(--bg-surface)] shadow-2xs">
+                  <Image
+                    src="/images/avatar-student-3d.webp"
+                    alt={selectedStudentRow.fullName}
+                    fill
+                    sizes="48px"
+                    className="object-cover object-top"
+                  />
                 </div>
-                <h2
-                  id="student-drawer-title"
-                  className="mt-1 truncate font-serif text-xl font-bold text-[var(--ink-primary)]"
-                >
-                  {selectedStudentRow.fullName}
-                </h2>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
-                  {selectedStudentRow.studentCode && (
-                    <span className="rounded-[8px] bg-[var(--bg-surface)] px-2 py-0.5 font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
-                      MSSV: {selectedStudentRow.studentCode}
-                    </span>
-                  )}
-                  <span className="truncate">{selectedStudentRow.email}</span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
+                    <User className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Hồ sơ học viên</span>
+                  </div>
+                  <h2
+                    id="student-drawer-title"
+                    className="mt-0.5 truncate font-serif text-xl font-bold text-[var(--ink-primary)]"
+                  >
+                    {selectedStudentRow.fullName}
+                  </h2>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
+                    {selectedStudentRow.studentCode && (
+                      <span className="rounded-[8px] bg-[var(--bg-surface)] px-2 py-0.5 font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+                        MSSV: {selectedStudentRow.studentCode}
+                      </span>
+                    )}
+                    <span className="truncate">{selectedStudentRow.email}</span>
+                  </div>
                 </div>
               </div>
 

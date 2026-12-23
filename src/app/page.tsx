@@ -3,11 +3,9 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   ClipboardCheck,
   FileEdit,
-  GraduationCap,
   Layers,
   ListChecks,
   LogIn,
@@ -85,24 +83,24 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 sm:py-8">
-        {/* Hero Banner with Stylized T07 Campus Illustration */}
+        {/* Hero Banner with 3D Academy Square Asset */}
         <section
           id="hero"
           className="relative overflow-hidden rounded-2xl border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-sm"
         >
-          <div className="relative min-h-[320px] sm:min-h-[380px] lg:min-h-[420px]">
+          <div className="relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px]">
             <Image
-              src="/images/t07-campus-hero.jpg"
-              alt="Minh họa khuôn viên Học viện Kỹ thuật và Công nghệ An ninh (T07)"
+              src="/images/hero-academy-3d.webp"
+              alt="Quảng trường Học viện Kỹ thuật và Công nghệ An ninh T07 với Giảng viên và Học viên"
               fill
               priority
               sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover object-right"
+              className="object-cover object-[72%_center]"
             />
-            {/* Clean bright daylight scrim on left for guaranteed WCAG AAA text readability */}
+            {/* Clean bright daylight scrim on left so headline & copy pass WCAG AAA while keeping 3D characters clear on right */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#F4F7FB] via-[#F4F7FB]/92 to-[#F4F7FB]/15 sm:via-[#F4F7FB]/85 lg:via-[#F4F7FB]/70"
+              className="absolute inset-0 bg-gradient-to-r from-[#F4F7FB] via-[#F4F7FB]/90 to-transparent sm:via-[#F4F7FB]/78 lg:via-[#F4F7FB]/62"
             />
 
             <div className="relative z-10 flex max-w-xl flex-col justify-center px-5 py-8 pb-16 sm:px-10 sm:py-12 sm:pb-24">
@@ -134,7 +132,7 @@ export default function HomePage() {
                 Nền tảng học tập hiện đại cho môi trường đào tạo chuyên nghiệp
               </h1>
 
-              <p className="mt-3 max-w-[48ch] text-sm font-medium leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              <p className="mt-3 max-w-[46ch] text-sm font-medium leading-relaxed text-[var(--ink-secondary)] sm:text-base">
                 Quản lý học liệu · Giao bài · Kiểm tra đánh giá · Theo dõi tiến độ ·
                 Phân tích kết quả cho Giảng viên và Học viên.
               </p>
@@ -142,30 +140,34 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Overlapping 2-Column Role Cards (Matching Screen 01 Mockup) */}
+        {/* Overlapping 2-Column Role Cards with 3D Instructor & Student Portraits */}
         <section
           id="roles"
           className="relative z-20 mx-auto -mt-10 grid max-w-4xl gap-4 px-2 sm:-mt-14 sm:grid-cols-2 sm:gap-6 sm:px-6"
         >
           <div className="ds-card-interactive flex flex-col justify-between p-5 sm:p-6">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-slate)] text-white">
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-lg font-bold text-[var(--ink-primary)]">
-                    Không gian Giảng viên
-                  </h2>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Teacher Studio
-                  </p>
-                </div>
+            <div className="flex items-start gap-4">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-[var(--accent-cobalt)]/25 bg-[var(--bg-subtle)] shadow-xs sm:h-24 sm:w-20">
+                <Image
+                  src="/images/card-teacher-3d.webp"
+                  alt="Chân dung 3D Giảng viên Học viện"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
               </div>
-              <p className="mt-3 text-sm text-[var(--ink-secondary)]">
-                Quản lý lớp học, kho câu hỏi 4 dạng, giao bài snapshot và theo dõi ma
-                trận tiến độ cả lớp.
-              </p>
+              <div className="min-w-0">
+                <span className="inline-block rounded-md bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-cobalt)]">
+                  Teacher Studio
+                </span>
+                <h2 className="mt-1 text-lg font-bold text-[var(--ink-primary)]">
+                  Không gian Giảng viên
+                </h2>
+                <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                  Quản lý lớp học, kho câu hỏi 4 dạng, giao bài snapshot và theo dõi ma
+                  trận tiến độ cả lớp.
+                </p>
+              </div>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Link
@@ -186,24 +188,28 @@ export default function HomePage() {
           </div>
 
           <div className="ds-card-interactive flex flex-col justify-between p-5 sm:p-6">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-sky)] text-[var(--ink-primary)]">
-                  <BookOpen className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-lg font-bold text-[var(--ink-primary)]">
-                    Không gian Học viên
-                  </h2>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Student Portal
-                  </p>
-                </div>
+            <div className="flex items-start gap-4">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-[var(--accent-sky-dark)]/30 bg-[var(--bg-subtle)] shadow-xs sm:h-24 sm:w-20">
+                <Image
+                  src="/images/card-student-3d.webp"
+                  alt="Chân dung 3D Học viên Học viện"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
               </div>
-              <p className="mt-3 text-sm text-[var(--ink-secondary)]">
-                Tham gia lớp học bằng mã mời/QR, làm bài kiểm tra 4 dạng, lật Flashcard
-                và theo dõi tiến độ.
-              </p>
+              <div className="min-w-0">
+                <span className="inline-block rounded-md bg-[var(--state-correct-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--state-correct)]">
+                  Student Portal
+                </span>
+                <h2 className="mt-1 text-lg font-bold text-[var(--ink-primary)]">
+                  Không gian Học viên
+                </h2>
+                <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                  Tham gia lớp học bằng mã mời/QR, làm bài kiểm tra 4 dạng, lật Flashcard
+                  và theo dõi tiến độ.
+                </p>
+              </div>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Link

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
@@ -7,7 +8,6 @@ import {
   ClipboardCheck,
   Clock,
   QrCode,
-  User,
 } from 'lucide-react';
 import { getCurrentProfile } from '@/modules/auth';
 import { listStudentClasses, type StudentEnrolledClass } from '@/modules/classes';
@@ -50,9 +50,15 @@ export default async function StudentHomePage() {
       {/* Screen 08 Compact Student Greeting Card */}
       <section className="ds-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)]">
-            <User className="h-6 w-6" aria-hidden="true" />
-          </span>
+          <div className="relative h-13 w-13 shrink-0 overflow-hidden rounded-full border-2 border-[var(--accent-cobalt)]/35 bg-[var(--bg-subtle)] shadow-xs sm:h-14 sm:w-14">
+            <Image
+              src="/images/avatar-student-3d.webp"
+              alt={profile.fullName}
+              fill
+              sizes="56px"
+              className="object-cover object-top"
+            />
+          </div>
           <div>
             <p className="text-xs font-semibold text-[var(--ink-muted)]">
               Xin chào học viên,

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentProfile } from '@/modules/auth';
@@ -42,13 +43,24 @@ export default async function StudentLayout({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="hidden text-right sm:block">
-              <p className="max-w-[180px] truncate text-sm font-semibold text-[var(--ink-primary)]">
-                {profile.fullName}
-              </p>
-              <p className="text-xs text-[var(--ink-muted)] tabular-nums">
-                {profile.studentCode ? `MSV: ${profile.studentCode}` : 'Học viên'}
-              </p>
+            <div className="hidden items-center gap-2.5 sm:flex">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--accent-cobalt)]/30 bg-[var(--bg-subtle)]">
+                <Image
+                  src="/images/avatar-student-3d.webp"
+                  alt={profile.fullName}
+                  fill
+                  sizes="36px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="text-right">
+                <p className="max-w-[160px] truncate text-sm font-semibold text-[var(--ink-primary)]">
+                  {profile.fullName}
+                </p>
+                <p className="text-xs text-[var(--ink-muted)] tabular-nums">
+                  {profile.studentCode ? `MSV: ${profile.studentCode}` : 'Học viên'}
+                </p>
+              </div>
             </div>
             <LogoutButton className="hidden sm:inline-flex" />
             <LogoutButton compact className="sm:hidden" />

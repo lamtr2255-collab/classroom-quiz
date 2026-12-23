@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
@@ -54,13 +55,24 @@ export default async function TeacherDashboardPage() {
     <div className="space-y-6">
       {/* Screen 03 Top Welcome Header */}
       <section className="ds-card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
-            Xin chào, {profile.fullName}!
-          </h1>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            Chúc bạn một ngày làm việc hiệu quả tại Teacher Studio.
-          </p>
+        <div className="flex items-center gap-3.5">
+          <div className="relative h-13 w-13 shrink-0 overflow-hidden rounded-full border-2 border-[var(--accent-cobalt)]/35 bg-[var(--bg-subtle)] shadow-xs sm:h-14 sm:w-14">
+            <Image
+              src="/images/avatar-teacher-3d.webp"
+              alt={profile.fullName}
+              fill
+              sizes="56px"
+              className="object-cover object-top"
+            />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+              Xin chào, {profile.fullName}!
+            </h1>
+            <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+              Chúc bạn một ngày làm việc hiệu quả tại Teacher Studio.
+            </p>
+          </div>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
           <Link

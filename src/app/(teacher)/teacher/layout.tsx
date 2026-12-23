@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentProfile } from '@/modules/auth';
@@ -28,13 +29,24 @@ export default async function TeacherLayout({
       {/* Mobile Top Bar & Horizontal Navigation (Royal Cobalt #1D4ED8) */}
       <header className="sticky top-0 z-30 border-b border-[#1E40AF] bg-[#1D4ED8] text-white md:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-          <Link href="/teacher" className="min-w-0">
-            <ClassroomQuizLogo
-              variant="horizontal"
-              theme="dark"
-              size="sm"
-              subtitle={profile.fullName}
-            />
+          <Link href="/teacher" className="flex min-w-0 items-center gap-2.5">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#FBBF24] bg-white">
+              <Image
+                src="/images/avatar-teacher-3d.webp"
+                alt={profile.fullName}
+                fill
+                sizes="36px"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold leading-tight text-white">
+                Teacher Studio
+              </p>
+              <p className="truncate text-[11px] font-medium text-white/90">
+                {profile.fullName}
+              </p>
+            </div>
           </Link>
           <LogoutButton compact tone="sidebar" />
         </div>
@@ -58,11 +70,22 @@ export default async function TeacherLayout({
         <TeacherNav variant="desktop" />
 
         <div className="border-t border-[#1E40AF] bg-[#1E40AF] p-3.5">
-          <div className="mb-3 min-w-0 rounded-[10px] border border-white/25 bg-[#1E3A8A] px-3 py-2.5">
-            <p className="truncate text-sm font-semibold text-white">
-              {profile.fullName}
-            </p>
-            <p className="truncate text-xs text-white">{profile.email}</p>
+          <div className="mb-3 flex items-center gap-2.5 rounded-[10px] border border-white/25 bg-[#1E3A8A] px-3 py-2.5">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#FBBF24] bg-white">
+              <Image
+                src="/images/avatar-teacher-3d.webp"
+                alt={profile.fullName}
+                fill
+                sizes="36px"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-white">
+                {profile.fullName}
+              </p>
+              <p className="truncate text-xs text-white">{profile.email}</p>
+            </div>
           </div>
           <LogoutButton className="w-full" tone="sidebar" />
         </div>

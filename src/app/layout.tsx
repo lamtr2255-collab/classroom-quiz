@@ -10,10 +10,11 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600', '700'],
+  subsets: ['latin'],
+  weight: ['500', '600'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {

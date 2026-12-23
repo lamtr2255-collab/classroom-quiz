@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { NextResponse } from 'next/server';
 import { isSupabaseConfigured, parseServerEnv } from '@/lib/env';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
@@ -40,7 +41,7 @@ export function mapAuthErrorToResponse(error: unknown): NextResponse | null {
   return null;
 }
 
-export async function getCurrentProfile(): Promise<AuthProfile | null> {
+const loadCurrentProfile = cache(async (): Promise<AuthProfile | null> => {
   if (!isSupabaseConfigured()) {
     return null;
   }
@@ -66,6 +67,10 @@ export async function getCurrentProfile(): Promise<AuthProfile | null> {
   }
 
   return mapProfileRow(profile);
+});
+
+export async function getCurrentProfile(): Promise<AuthProfile | null> {
+  return loadCurrentProfile();
 }
 
 export async function requireAuthenticated(): Promise<AuthProfile> {

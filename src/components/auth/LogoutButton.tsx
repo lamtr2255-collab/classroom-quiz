@@ -29,10 +29,11 @@ export function LogoutButton({
     }
   };
 
+  /* WCAG 2.1 AA: #FFFFFF on #465047 = 8.43:1; #34443B on #FFFFFF = 10.31:1 */
   const toneClasses =
     tone === 'sidebar'
-      ? 'border-white/30 bg-white/15 text-white hover:border-white/50 hover:bg-white/25 hover:text-white'
-      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)]';
+      ? 'border-white/40 bg-[#465047] text-white hover:border-[#FDE8D3] hover:bg-[#34443B]'
+      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--color-dusty)] hover:bg-[var(--color-peach)]';
 
   return (
     <button

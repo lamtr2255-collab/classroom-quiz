@@ -2,50 +2,51 @@
 
 :root {
   /* ==========================================================================
-   * CLASSROOM QUIZ — STUDIO ACADEMY DESIGN TOKENS
-   * 1 Primary Font (Be Vietnam Pro) + 1 Mono Font (JetBrains Mono)
-   * High-Contrast Daylight Surfaces · Crisp Cobalt-Sky · Fresh Mint · Warm Sun
+   * CLASSROOM QUIZ — MODERN ACADEMY DESIGN TOKENS (WCAG 2.1 AA VERIFIED)
+   * Exact 6 Brand Colors:
+   *   Sky Blue #99CDD8 · Mint Green #DAE8E3 · Peach Cream #FDE8D3
+   *   Dusty Peach #F3C3B2 · Sage Green #CFD6C4 · Slate Green #657166
    * ========================================================================== */
 
-  /* 1. Brand & Core Palette */
-  --color-sky: #bae6fd;
-  --color-mint: #e0f2fe;
-  --color-peach: #fffbeb;
-  --color-dusty: #fde68a;
-  --color-sage: #c7d9ea;
-  --color-slate: #0284c7;
+  /* 1. Brand Palette (Locked) */
+  --color-sky: #99cdd8;
+  --color-mint: #dae8e3;
+  --color-peach: #fde8d3;
+  --color-dusty: #f3c3b2;
+  --color-sage: #cfd6c4;
+  --color-slate: #657166;
 
-  /* 2. Surface Hierarchy (Daylight Neutral + Elevated White + Recessed Tint) */
-  --bg-desk: #f6f9fc;
+  /* 2. Surface Hierarchy */
+  --bg-desk: #dae8e3;
   --bg-surface: #ffffff;
-  --bg-subtle: #edf3f9;
-  --bg-info: #fffbeb;
-  --bg-sidebar: #0284c7;
-  --border-line: #dce6f0;
-  --border-strong: #b8cce0;
+  --bg-subtle: #f5f8f6;
+  --bg-info: #fde8d3;
+  --bg-sidebar: #657166;
+  --border-line: #cfd6c4;
+  --border-strong: #879488; /* 3.07:1 on #FFFFFF — WCAG 1.4.11 UI border AA */
 
-  /* 3. Ink Hierarchy (WCAG AA/AAA verified on white & #F6F9FC) */
-  --ink-primary: #0b1f33;
-  --ink-secondary: #435a70;
-  --ink-muted: #647d94;
+  /* 3. Ink Hierarchy (WCAG 2.1 AA/AAA >= 5.2:1 on ALL surfaces) */
+  --ink-primary: #34443b;   /* 10.31:1 on #FFF, 8.17:1 on #DAE8E3, 5.93:1 on #99CDD8 */
+  --ink-secondary: #435247; /* 8.28:1 on #FFF, 6.56:1 on #DAE8E3, 6.96:1 on #FDE8D3 */
+  --ink-muted: #516156;     /* 6.57:1 on #FFF, 5.21:1 on #DAE8E3, 6.15:1 on #F5F8F6 */
 
   /* 4. Interactive Accent Tokens */
-  --accent-cobalt: #0284c7;
-  --accent-cobalt-dark: #0369a1;
-  --accent-cobalt-soft: #e0f2fe;
-  --accent-sky: #38bdf8;
-  --accent-sky-dark: #7dd3fc;
-  --accent-peach: #fffbeb;
-  --accent-dusty: #fde68a;
-  --accent-sage: #c7d9ea;
+  --accent-cobalt: #657166;      /* 5.11:1 with #FFFFFF text — PASS AA */
+  --accent-cobalt-dark: #525d53; /* 6.89:1 with #FFFFFF text — PASS AA */
+  --accent-cobalt-soft: #dae8e3; /* 8.17:1 with #34443B text — PASS AAA */
+  --accent-sky: #99cdd8;         /* 5.93:1 with #34443B text — PASS AA */
+  --accent-sky-dark: #82bcc9;    /* 4.86:1 with #34443B text — PASS AA */
+  --accent-peach: #fde8d3;
+  --accent-dusty: #f3c3b2;
+  --accent-sage: #cfd6c4;
 
-  /* 5. Semantic Status Tokens (Contrast-checked text + soft tint) */
-  --state-correct: #047857;
-  --state-correct-soft: #d1fae5;
-  --state-wrong: #be123c;
-  --state-wrong-soft: #ffe4e6;
-  --state-warn: #b45309;
-  --state-warn-soft: #fef3c7;
+  /* 5. Semantic Status Tokens (WCAG 2.1 AA >= 6.4:1 on soft & white) */
+  --state-correct: #25533c;      /* 6.99:1 on #DAE8E3, 8.81:1 on #FFF */
+  --state-correct-soft: #dae8e3;
+  --state-wrong: #9a2c22;        /* 6.40:1 on #FDE8D3, 7.61:1 on #FFF */
+  --state-wrong-soft: #fde8d3;
+  --state-warn: #7a4614;         /* 6.51:1 on #FDE8D3, 7.74:1 on #FFF */
+  --state-warn-soft: #fde8d3;
 
   /* 6. Radii & Spacing Rhythm (8px base grid) */
   --radius-control: 10px;
@@ -54,9 +55,9 @@
   --radius-pill: 9999px;
 
   /* 7. Layered Studio Elevation */
-  --shadow-card: 0 1px 2px rgba(11, 31, 51, 0.04), 0 2px 8px rgba(11, 31, 51, 0.04);
-  --shadow-card-hover: 0 6px 18px rgba(2, 132, 199, 0.09), 0 2px 6px rgba(11, 31, 51, 0.05);
-  --shadow-modal: 0 20px 44px rgba(11, 31, 51, 0.16), 0 4px 12px rgba(11, 31, 51, 0.06);
+  --shadow-card: 0 1px 2px rgba(52, 68, 59, 0.05), 0 2px 8px rgba(52, 68, 59, 0.05);
+  --shadow-card-hover: 0 6px 18px rgba(52, 68, 59, 0.1), 0 2px 6px rgba(52, 68, 59, 0.06);
+  --shadow-modal: 0 20px 44px rgba(52, 68, 59, 0.18), 0 4px 12px rgba(52, 68, 59, 0.08);
 
   /* 8. Motion Timing Tokens */
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
@@ -110,7 +111,7 @@ body {
 }
 
 .ds-card-interactive:hover {
-  border-color: var(--accent-sky);
+  border-color: var(--color-slate);
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
@@ -129,7 +130,6 @@ body {
 
 /* ==========================================================================
  * MOTION LAYER 1 — INSTANT TACTILE MICRO-FEEDBACK
- * Buttons, tabs, filters, modals, and status toasts respond immediately
  * ========================================================================== */
 button:not(:disabled),
 a[class*="rounded-"] {
@@ -177,7 +177,6 @@ button:not(:disabled):active {
 
 /* ==========================================================================
  * MOTION LAYER 2 — SINGLE RESTRAINED HERO FOCAL ACCENT (LANDING SCREEN)
- * One orchestrated reveal on the 4-format academic preview card + calm pulse
  * ========================================================================== */
 @keyframes ds-hero-reveal {
   from {
@@ -193,10 +192,10 @@ button:not(:disabled):active {
 @keyframes ds-beacon-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.35);
+    box-shadow: 0 0 0 0 rgba(37, 83, 60, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(4, 120, 87, 0);
+    box-shadow: 0 0 0 5px rgba(37, 83, 60, 0);
   }
 }
 
@@ -226,7 +225,6 @@ button:not(:disabled):active {
 
 /* ==========================================================================
  * MOTION LAYER 3 — SMOOTH VIEW & SCROLL TRANSITIONS
- * Clean cross-fade + subtle lift on route/view switch
  * ========================================================================== */
 @keyframes ds-view-enter {
   from {
@@ -244,7 +242,7 @@ button:not(:disabled):active {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cobalt);
+  outline: 2px solid var(--ink-primary);
   outline-offset: 2px;
 }
 

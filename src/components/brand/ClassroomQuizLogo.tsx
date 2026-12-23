@@ -16,22 +16,23 @@ export function ClassroomQuizLogo({
     size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-lg';
 
   const shieldFill =
-    theme === 'dark' ? '#FFFFFF' : theme === 'mono' ? '#0F2942' : '#0284C7';
+    theme === 'dark' ? '#DAE8E3' : theme === 'mono' ? '#34443B' : '#657166';
   const shieldStroke =
-    theme === 'dark' ? '#BAE6FD' : theme === 'mono' ? '#0F2942' : '#0369A1';
+    theme === 'dark' ? '#FFFFFF' : theme === 'mono' ? '#34443B' : '#34443B';
   const starFill =
-    theme === 'dark' ? '#0284C7' : theme === 'mono' ? '#FFFFFF' : '#FDE68A';
+    theme === 'dark' ? '#34443B' : theme === 'mono' ? '#FFFFFF' : '#FDE8D3';
   const bookFill =
-    theme === 'dark' ? '#E0F2FE' : theme === 'mono' ? '#FFFFFF' : '#E0F2FE';
+    theme === 'dark' ? '#657166' : theme === 'mono' ? '#FFFFFF' : '#DAE8E3';
   const bookStroke =
-    theme === 'dark' ? '#0284C7' : theme === 'mono' ? '#FFFFFF' : '#FFFFFF';
+    theme === 'dark' ? '#FFFFFF' : theme === 'mono' ? '#FFFFFF' : '#FFFFFF';
   const spineStroke =
-    theme === 'dark' ? '#0284C7' : theme === 'mono' ? '#0F2942' : '#0284C7';
+    theme === 'dark' ? '#DAE8E3' : theme === 'mono' ? '#34443B' : '#657166';
 
+  /* WCAG 2.1 AA: #FFFFFF on #657166 = 5.11:1 (PASS); #435247 on #FFF = 8.28:1 */
   const textColor =
     theme === 'dark' ? 'text-white' : 'text-[var(--ink-primary)]';
   const subColor =
-    theme === 'dark' ? 'text-[#E0F2FE]' : 'text-[var(--ink-muted)]';
+    theme === 'dark' ? 'text-white' : 'text-[var(--ink-secondary)]';
 
   const mark = (
     <svg

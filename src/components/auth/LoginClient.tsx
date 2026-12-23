@@ -190,7 +190,7 @@ export function LoginClient({
   };
 
   return (
-    <div className="ds-card p-5 sm:p-7">
+    <div className="bg-[var(--bg-surface)] p-1 sm:p-2">
       {/* Mode Switcher Tabs */}
       <div
         role="tablist"

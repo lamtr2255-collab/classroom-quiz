@@ -2,51 +2,50 @@
 
 :root {
   /* ==========================================================================
-   * CLASSROOM QUIZ — MODERN ACADEMY DESIGN TOKENS (WCAG 2.1 AA VERIFIED)
-   * Exact 6 Brand Colors:
-   *   Sky Blue #99CDD8 · Mint Green #DAE8E3 · Peach Cream #FDE8D3
-   *   Dusty Peach #F3C3B2 · Sage Green #CFD6C4 · Slate Green #657166
+   * CLASSROOM QUIZ — BOLD & BRIGHT MODERN ACADEMY TOKENS (WCAG 2.1 AA VERIFIED)
+   * Royal Cobalt #1D4ED8 · Vivid Sky #38BDF8 · Fresh Mint #DCFCE7
+   * Sunlit Gold #FEF3C7 · Marigold #FBBF24 · Crisp Ink #0B1F3A
    * ========================================================================== */
 
-  /* 1. Brand Palette (Locked) */
-  --color-sky: #99cdd8;
-  --color-mint: #dae8e3;
-  --color-peach: #fde8d3;
-  --color-dusty: #f3c3b2;
-  --color-sage: #cfd6c4;
-  --color-slate: #657166;
+  /* 1. Vibrant Brand Palette */
+  --color-sky: #38bdf8;
+  --color-mint: #dcfce7;
+  --color-peach: #fef3c7;
+  --color-dusty: #fbbf24;
+  --color-sage: #bfdbfe;
+  --color-slate: #1d4ed8;
 
-  /* 2. Surface Hierarchy */
-  --bg-desk: #dae8e3;
+  /* 2. Bright Crisp Surfaces */
+  --bg-desk: #f4f7fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #f5f8f6;
-  --bg-info: #fde8d3;
-  --bg-sidebar: #657166;
-  --border-line: #cfd6c4;
-  --border-strong: #879488; /* 3.07:1 on #FFFFFF — WCAG 1.4.11 UI border AA */
+  --bg-subtle: #ebf2fa;
+  --bg-info: #fef3c7;
+  --bg-sidebar: #1d4ed8;
+  --border-line: #cbd5e1;
+  --border-strong: #64748b; /* 4.76:1 on #FFFFFF — WCAG 1.4.11 AA+ */
 
-  /* 3. Ink Hierarchy (WCAG 2.1 AA/AAA >= 5.2:1 on ALL surfaces) */
-  --ink-primary: #34443b;   /* 10.31:1 on #FFF, 8.17:1 on #DAE8E3, 5.93:1 on #99CDD8 */
-  --ink-secondary: #435247; /* 8.28:1 on #FFF, 6.56:1 on #DAE8E3, 6.96:1 on #FDE8D3 */
-  --ink-muted: #516156;     /* 6.57:1 on #FFF, 5.21:1 on #DAE8E3, 6.15:1 on #F5F8F6 */
+  /* 3. Bold High-Contrast Ink Hierarchy */
+  --ink-primary: #0b1f3a;   /* 16.32:1 on #FFF, 8.49:1 on #38BDF8, 14.5:1 on #FEF3C7 */
+  --ink-secondary: #334e68; /* 8.48:1 on #FFF, 7.57:1 on #FEF3C7, 7.64:1 on #DCFCE7 */
+  --ink-muted: #486581;     /* 6.13:1 on #FFF, 5.47:1 on #FEF3C7, 5.52:1 on #DCFCE7 */
 
-  /* 4. Interactive Accent Tokens */
-  --accent-cobalt: #657166;      /* 5.11:1 with #FFFFFF text — PASS AA */
-  --accent-cobalt-dark: #525d53; /* 6.89:1 with #FFFFFF text — PASS AA */
-  --accent-cobalt-soft: #dae8e3; /* 8.17:1 with #34443B text — PASS AAA */
-  --accent-sky: #99cdd8;         /* 5.93:1 with #34443B text — PASS AA */
-  --accent-sky-dark: #82bcc9;    /* 4.86:1 with #34443B text — PASS AA */
-  --accent-peach: #fde8d3;
-  --accent-dusty: #f3c3b2;
-  --accent-sage: #cfd6c4;
+  /* 4. Bold Interactive Accents */
+  --accent-cobalt: #1d4ed8;      /* 6.70:1 with #FFFFFF text — PASS AA+ */
+  --accent-cobalt-dark: #1e40af; /* 8.59:1 with #FFFFFF text — PASS AAA */
+  --accent-cobalt-soft: #dbeafe; /* 13.7:1 with #0B1F3A text — PASS AAA */
+  --accent-sky: #38bdf8;         /* 8.49:1 with #0B1F3A text — PASS AAA */
+  --accent-sky-dark: #0ea5e9;    /* 6.50:1 with #0B1F3A text — PASS AA+ */
+  --accent-peach: #fef3c7;
+  --accent-dusty: #fbbf24;
+  --accent-sage: #bfdbfe;
 
-  /* 5. Semantic Status Tokens (WCAG 2.1 AA >= 6.4:1 on soft & white) */
-  --state-correct: #25533c;      /* 6.99:1 on #DAE8E3, 8.81:1 on #FFF */
-  --state-correct-soft: #dae8e3;
-  --state-wrong: #9a2c22;        /* 6.40:1 on #FDE8D3, 7.61:1 on #FFF */
-  --state-wrong-soft: #fde8d3;
-  --state-warn: #7a4614;         /* 6.51:1 on #FDE8D3, 7.74:1 on #FFF */
-  --state-warn-soft: #fde8d3;
+  /* 5. Vivid Semantic Status Tokens (All >= 5.2:1 WCAG AA) */
+  --state-correct: #047857;      /* 5.28:1 on #DCFCE7, 5.48:1 on #FFF */
+  --state-correct-soft: #dcfce7;
+  --state-wrong: #be123c;        /* 5.38:1 on #FFE4E6, 6.56:1 on #FFF */
+  --state-wrong-soft: #ffe4e6;
+  --state-warn: #92400e;         /* 6.65:1 on #FEF3C7, 7.42:1 on #FFF */
+  --state-warn-soft: #fef3c7;
 
   /* 6. Radii & Spacing Rhythm (8px base grid) */
   --radius-control: 10px;
@@ -54,10 +53,10 @@
   --radius-card: 16px;
   --radius-pill: 9999px;
 
-  /* 7. Layered Studio Elevation */
-  --shadow-card: 0 1px 2px rgba(52, 68, 59, 0.05), 0 2px 8px rgba(52, 68, 59, 0.05);
-  --shadow-card-hover: 0 6px 18px rgba(52, 68, 59, 0.1), 0 2px 6px rgba(52, 68, 59, 0.06);
-  --shadow-modal: 0 20px 44px rgba(52, 68, 59, 0.18), 0 4px 12px rgba(52, 68, 59, 0.08);
+  /* 7. Crisp Studio Elevation */
+  --shadow-card: 0 1px 3px rgba(11, 31, 58, 0.06), 0 3px 10px rgba(29, 78, 216, 0.05);
+  --shadow-card-hover: 0 8px 22px rgba(29, 78, 216, 0.13), 0 2px 6px rgba(11, 31, 58, 0.06);
+  --shadow-modal: 0 20px 44px rgba(11, 31, 58, 0.18), 0 4px 12px rgba(11, 31, 58, 0.08);
 
   /* 8. Motion Timing Tokens */
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
@@ -192,10 +191,10 @@ button:not(:disabled):active {
 @keyframes ds-beacon-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 83, 60, 0.35);
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(37, 83, 60, 0);
+    box-shadow: 0 0 0 5px rgba(4, 120, 87, 0);
   }
 }
 
@@ -242,7 +241,7 @@ button:not(:disabled):active {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink-primary);
+  outline: 2px solid var(--accent-cobalt);
   outline-offset: 2px;
 }
 

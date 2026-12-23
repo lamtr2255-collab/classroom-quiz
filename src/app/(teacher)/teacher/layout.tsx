@@ -25,8 +25,8 @@ export default async function TeacherLayout({
 
   return (
     <div className="min-h-screen bg-[var(--bg-desk)] md:flex">
-      {/* Mobile Top Bar & Horizontal Navigation (Slate Green #657166) */}
-      <header className="sticky top-0 z-30 border-b border-[#525D53] bg-[#657166] text-white md:hidden">
+      {/* Mobile Top Bar & Horizontal Navigation (Royal Cobalt #1D4ED8) */}
+      <header className="sticky top-0 z-30 border-b border-[#1E40AF] bg-[#1D4ED8] text-white md:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5">
           <Link href="/teacher" className="min-w-0">
             <ClassroomQuizLogo
@@ -42,9 +42,9 @@ export default async function TeacherLayout({
         <TeacherNav variant="mobile" />
       </header>
 
-      {/* Desktop Fixed Sidebar (230px, Slate Green #657166 — WCAG AA 5.11:1 with #FFFFFF) */}
-      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-[230px] md:shrink-0 md:flex-col md:border-r md:border-[#525D53] md:bg-[#657166] md:text-white">
-        <div className="border-b border-[#525D53] px-4 py-4">
+      {/* Desktop Fixed Sidebar (230px, Royal Cobalt #1D4ED8 — WCAG AA+ 6.70:1) */}
+      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-[230px] md:shrink-0 md:flex-col md:border-r md:border-[#1E40AF] md:bg-[#1D4ED8] md:text-white">
+        <div className="border-b border-[#1E40AF] px-4 py-4">
           <Link href="/teacher" className="block">
             <ClassroomQuizLogo
               variant="horizontal"
@@ -57,8 +57,8 @@ export default async function TeacherLayout({
 
         <TeacherNav variant="desktop" />
 
-        <div className="border-t border-[#525D53] bg-[#525D53] p-3.5">
-          <div className="mb-3 min-w-0 rounded-[10px] border border-white/25 bg-[#465047] px-3 py-2.5">
+        <div className="border-t border-[#1E40AF] bg-[#1E40AF] p-3.5">
+          <div className="mb-3 min-w-0 rounded-[10px] border border-white/25 bg-[#1E3A8A] px-3 py-2.5">
             <p className="truncate text-sm font-semibold text-white">
               {profile.fullName}
             </p>

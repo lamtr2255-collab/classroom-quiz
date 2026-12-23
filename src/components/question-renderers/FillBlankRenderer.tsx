@@ -68,7 +68,7 @@ export function FillBlankRenderer({
         </p>
       )}
 
-      <div className="max-w-[66ch] rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-base leading-loose text-[var(--ink-primary)] sm:p-5 sm:text-[17px]">
+      <div className="max-w-[66ch] rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-base leading-loose text-[var(--ink-primary)] sm:p-5 sm:text-[17px]">
         {segments.map((segment, segIdx) => {
           const match = segment.match(PLACEHOLDER_EXTRACT_REGEX);
           if (!match || !match[1]) {
@@ -108,7 +108,7 @@ export function FillBlankRenderer({
                 placeholder={meta?.hint ? meta.hint : `Ô trống ${blankNumber}`}
                 autoComplete="off"
                 spellCheck={false}
-                className={`min-h-[44px] w-40 max-w-full rounded-[6px] border-2 px-3 py-1 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-[var(--ink-muted)] disabled:cursor-default sm:w-48 ${inputClass}`}
+                className={`min-h-[44px] w-40 max-w-full rounded-[10px] border-2 px-3 py-1 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-[var(--ink-muted)] disabled:cursor-default sm:w-48 ${inputClass}`}
               />
               {isRevealed && blankResult && (
                 blankResult.isCorrect ? (
@@ -133,7 +133,7 @@ export function FillBlankRenderer({
           {blanksWithHints.map((item) => (
             <span
               key={item.id}
-              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs text-[var(--ink-secondary)]"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs text-[var(--ink-secondary)]"
             >
               <Lightbulb
                 className="h-3.5 w-3.5 shrink-0 text-[var(--state-warn)]"
@@ -151,12 +151,12 @@ export function FillBlankRenderer({
         <div className="space-y-3 pt-1">
           <div className="flex flex-wrap items-center gap-2">
             {feedback.isCorrect ? (
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
+              <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 Chính xác (+{feedback.pointsAwarded} điểm)
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-wrong-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-wrong)] tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-wrong-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-wrong)] tabular-nums">
                 <XCircle className="h-4 w-4" aria-hidden="true" />
                 Đúng {matchedCount}/{totalBlanks} ô trống (+
                 {feedback.pointsAwarded}/{feedback.maxPoints} điểm)
@@ -165,7 +165,7 @@ export function FillBlankRenderer({
           </div>
 
           {missedBlanks.length > 0 && (
-            <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3.5">
+            <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3.5">
               <p className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
                 Đáp án chấp nhận cho ô chưa đúng
               </p>
@@ -177,7 +177,7 @@ export function FillBlankRenderer({
                       key={res.blankId}
                       className="flex flex-wrap items-baseline gap-1.5 text-[var(--ink-primary)]"
                     >
-                      <span className="rounded-[4px] bg-[var(--state-wrong-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--state-wrong)] tabular-nums">
+                      <span className="rounded-[8px] bg-[var(--state-wrong-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--state-wrong)] tabular-nums">
                         Ô {meta?.index ?? res.blankId}
                       </span>
                       <span className="font-semibold text-[var(--state-correct)]">
@@ -191,7 +191,7 @@ export function FillBlankRenderer({
           )}
 
           {feedback.explanation && (
-            <div className="rounded-[6px] border border-[var(--border-line)] border-l-[3px] border-l-[var(--accent-cobalt)] bg-[var(--bg-subtle)] p-3.5">
+            <div className="rounded-[10px] border border-[var(--border-line)] border-l-[3px] border-l-[var(--accent-cobalt)] bg-[var(--bg-subtle)] p-3.5">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--accent-cobalt)]">
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Giải thích</span>

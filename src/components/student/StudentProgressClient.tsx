@@ -184,10 +184,10 @@ export function StudentProgressClient({
   return (
     <div className="space-y-5">
       {/* Header Paper Sheet */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--accent-cobalt)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[14px] shadow-xs p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
+            <div className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
               <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Hồ sơ tiến độ cá nhân</span>
             </div>
@@ -203,7 +203,7 @@ export function StudentProgressClient({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/student/mistakes"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--state-warn)]/40 bg-[var(--state-warn-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--state-warn)] transition-colors hover:bg-[var(--state-warn)] hover:text-white"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--state-warn)]/40 bg-[var(--state-warn-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--state-warn)] transition-colors hover:bg-[var(--state-warn)] hover:text-white"
             >
               <BookMarked className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Sổ lỗi sai</span>
@@ -212,7 +212,7 @@ export function StudentProgressClient({
               type="button"
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
             >
               {isRefreshing ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function StudentProgressClient({
         {refreshError && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
+            className="mt-4 flex items-start gap-2 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{refreshError}</span>
@@ -238,7 +238,7 @@ export function StudentProgressClient({
       {/* KPI Strip */}
       <section aria-label="Chỉ số tổng quan" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {/* KPI 1: Hoàn thành bài */}
-        <article className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:p-5">
+        <article className="rounded-[14px] shadow-xs p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
               Hoàn thành bài
@@ -255,7 +255,7 @@ export function StudentProgressClient({
                 /{summary.totalPublishedAssignmentCount}
               </span>
             </p>
-            <span className="rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent-cobalt-dark)] tabular-nums">
+            <span className="rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-bold text-[var(--accent-cobalt-dark)] tabular-nums">
               {summary.completionPercent}%
             </span>
           </div>
@@ -279,7 +279,7 @@ export function StudentProgressClient({
         </article>
 
         {/* KPI 2: Điểm trung bình */}
-        <article className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:p-5">
+        <article className="rounded-[14px] shadow-xs p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
               Điểm trung bình
@@ -299,7 +299,7 @@ export function StudentProgressClient({
               </span>
             </p>
             <span
-              className={`rounded-[4px] border px-2 py-0.5 text-xs font-bold tabular-nums ${getScoreBadgeClasses(summary.averageScore10)}`}
+              className={`rounded-[8px] border px-2 py-0.5 text-xs font-bold tabular-nums ${getScoreBadgeClasses(summary.averageScore10)}`}
             >
               {summary.averageScore10 === null
                 ? 'Chưa có điểm'
@@ -320,7 +320,7 @@ export function StudentProgressClient({
         </article>
 
         {/* KPI 3: Flashcard SRS */}
-        <article className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:p-5">
+        <article className="rounded-[14px] shadow-xs p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
               Flashcard SRS
@@ -337,7 +337,7 @@ export function StudentProgressClient({
                 /{summary.flashcardTotalCount}
               </span>
             </p>
-            <span className="rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-bold text-[var(--state-correct)] tabular-nums">
+            <span className="rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-bold text-[var(--state-correct)] tabular-nums">
               {summary.flashcardMasteryPercent}% đã thuộc
             </span>
           </div>
@@ -356,7 +356,7 @@ export function StudentProgressClient({
           </div>
           <p className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold tabular-nums">
             {summary.flashcardDueCount > 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--state-warn-soft)] px-2 py-0.5 text-[var(--state-warn)]">
+              <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--state-warn-soft)] px-2 py-0.5 text-[var(--state-warn)]">
                 <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{summary.flashcardDueCount} thẻ cần ôn hôm nay</span>
               </span>
@@ -372,7 +372,7 @@ export function StudentProgressClient({
       </section>
 
       {/* Topic Mastery (Weakest First) */}
-      <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
+      <section className="rounded-[14px] shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -406,7 +406,7 @@ export function StudentProgressClient({
         </div>
 
         {topicMastery.length === 0 ? (
-          <div className="mt-4 rounded-[6px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-6 text-center">
+          <div className="mt-4 rounded-[10px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-6 text-center">
             <p className="text-sm font-semibold text-[var(--ink-primary)]">
               Chưa có dữ liệu phân tích chủ đề
             </p>
@@ -416,7 +416,7 @@ export function StudentProgressClient({
             </p>
             <Link
               href="/student/join"
-              className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+              className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
             >
               <span>Xem lớp học của tôi</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -429,7 +429,7 @@ export function StudentProgressClient({
               return (
                 <li
                   key={item.topic}
-                  className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5"
+                  className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
@@ -443,7 +443,7 @@ export function StudentProgressClient({
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${tone.badgeClass}`}
+                        className={`rounded-[8px] border px-2 py-0.5 text-[11px] font-semibold ${tone.badgeClass}`}
                       >
                         {tone.label}
                       </span>
@@ -473,7 +473,7 @@ export function StudentProgressClient({
       </section>
 
       {/* Upcoming Assignments / Due Flashcards */}
-      <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
+      <section className="rounded-[14px] shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -488,13 +488,13 @@ export function StudentProgressClient({
               cần ôn tập.
             </p>
           </div>
-          <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
+          <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
             {upcomingAssignments.length} mục cần chú ý
           </span>
         </div>
 
         {upcomingAssignments.length === 0 ? (
-          <div className="mt-4 flex flex-col items-center justify-center rounded-[6px] border border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] p-6 text-center">
+          <div className="mt-4 flex flex-col items-center justify-center rounded-[10px] border border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] p-6 text-center">
             <CheckCircle2
               className="h-7 w-7 text-[var(--state-correct)]"
               aria-hidden="true"
@@ -514,12 +514,12 @@ export function StudentProgressClient({
               return (
                 <li
                   key={item.assignmentId}
-                  className="flex flex-col gap-3 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${modeBadge.className}`}
+                        className={`rounded-[8px] border px-2 py-0.5 text-[11px] font-semibold ${modeBadge.className}`}
                       >
                         {modeBadge.label}
                       </span>
@@ -527,18 +527,18 @@ export function StudentProgressClient({
                         {item.className}
                       </span>
                       {item.isOverdue && !item.isCompleted && (
-                        <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-wrong)]">
+                        <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-wrong)]">
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                           <span>Quá hạn</span>
                         </span>
                       )}
                       {item.hasInProgressAttempt && (
-                        <span className="rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-cobalt-dark)]">
+                        <span className="rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-cobalt-dark)]">
                           Đang làm dở
                         </span>
                       )}
                       {item.dueFlashcardCount > 0 && (
-                        <span className="rounded-[4px] bg-[var(--state-warn-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-warn)] tabular-nums">
+                        <span className="rounded-[8px] bg-[var(--state-warn-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-warn)] tabular-nums">
                           {item.dueFlashcardCount} thẻ đến hạn
                         </span>
                       )}
@@ -564,7 +564,7 @@ export function StudentProgressClient({
 
                   <Link
                     href={`/student/assignments/${item.assignmentId}`}
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
                   >
                     <span>{ctaLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -577,7 +577,7 @@ export function StudentProgressClient({
       </section>
 
       {/* Attempt History */}
-      <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
+      <section className="rounded-[14px] shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -591,13 +591,13 @@ export function StudentProgressClient({
               Hiển thị tối đa 30 lượt nộp bài mới nhất của bạn.
             </p>
           </div>
-          <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
+          <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
             {attemptHistory.length} lượt
           </span>
         </div>
 
         {attemptHistory.length === 0 ? (
-          <div className="mt-4 rounded-[6px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-6 text-center text-sm text-[var(--ink-secondary)]">
+          <div className="mt-4 rounded-[10px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-6 text-center text-sm text-[var(--ink-secondary)]">
             Bạn chưa có lượt nộp bài nào. Hãy vào lớp học để bắt đầu bài đầu
             tiên.
           </div>
@@ -610,13 +610,13 @@ export function StudentProgressClient({
                 return (
                   <li
                     key={item.attemptId}
-                    className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5"
+                    className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
-                            className={`rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${modeBadge.className}`}
+                            className={`rounded-[8px] border px-2 py-0.5 text-[11px] font-semibold ${modeBadge.className}`}
                           >
                             {modeBadge.label}
                           </span>
@@ -629,7 +629,7 @@ export function StudentProgressClient({
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 rounded-[4px] border px-2.5 py-1 font-serif text-base font-bold tabular-nums ${getScoreBadgeClasses(item.score10)}`}
+                        className={`shrink-0 rounded-[8px] border px-2.5 py-1 font-serif text-base font-bold tabular-nums ${getScoreBadgeClasses(item.score10)}`}
                       >
                         {item.score10 !== null ? item.score10.toFixed(2) : '—'}
                       </span>
@@ -645,7 +645,7 @@ export function StudentProgressClient({
 
                     <Link
                       href={`/student/assignments/${item.assignmentId}`}
-                      className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--accent-cobalt)] transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+                      className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--accent-cobalt)] transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                     >
                       <span>Mở bài tập</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -687,14 +687,14 @@ export function StudentProgressClient({
                         </td>
                         <td className="px-3.5 py-3">
                           <span
-                            className={`inline-block rounded-[4px] border px-2 py-0.5 text-xs font-semibold ${modeBadge.className}`}
+                            className={`inline-block rounded-[8px] border px-2 py-0.5 text-xs font-semibold ${modeBadge.className}`}
                           >
                             {modeBadge.label}
                           </span>
                         </td>
                         <td className="px-3.5 py-3 text-right">
                           <span
-                            className={`inline-block rounded-[4px] border px-2 py-0.5 font-serif text-sm font-bold tabular-nums ${getScoreBadgeClasses(item.score10)}`}
+                            className={`inline-block rounded-[8px] border px-2 py-0.5 font-serif text-sm font-bold tabular-nums ${getScoreBadgeClasses(item.score10)}`}
                           >
                             {item.score10 !== null
                               ? item.score10.toFixed(2)
@@ -713,7 +713,7 @@ export function StudentProgressClient({
                         <td className="px-3.5 py-3 text-right">
                           <Link
                             href={`/student/assignments/${item.assignmentId}`}
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cobalt)] transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+                            className="inline-flex min-h-[36px] items-center gap-1 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cobalt)] transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                           >
                             <span>Mở</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

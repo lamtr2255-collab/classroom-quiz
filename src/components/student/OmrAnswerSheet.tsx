@@ -125,7 +125,7 @@ export function OmrAnswerSheet({
             setMobileOpen(false);
             onRequestSubmit();
           }}
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
         >
           {isSubmitting ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function OmrAnswerSheet({
       )}
 
       {isSubmitted && (
-        <div className="flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-3 py-2 text-xs font-semibold text-[var(--state-correct)]">
+        <div className="flex items-center justify-center gap-1.5 rounded-[10px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-3 py-2 text-xs font-semibold text-[var(--state-correct)]">
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Bài làm đã được nộp</span>
         </div>
@@ -152,7 +152,7 @@ export function OmrAnswerSheet({
         aria-label="Phiếu trả lời OMR"
         className="hidden lg:block"
       >
-        <div className="sticky top-20 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+        <div className="sticky top-20 rounded-[14px] shadow-xs p-4">
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--border-line)] pb-3">
             <div>
               <h2 className="font-serif text-base font-bold text-[var(--ink-primary)]">
@@ -181,7 +181,7 @@ export function OmrAnswerSheet({
               Đã làm {answeredCount}/{totalCount}
             </span>
             {flaggedCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--state-warn-soft)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--state-warn)]">
+              <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--state-warn-soft)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--state-warn)]">
                 <Flag className="h-3 w-3" aria-hidden="true" />
                 {flaggedCount}
               </span>
@@ -192,7 +192,7 @@ export function OmrAnswerSheet({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
             >
               <ClipboardList className="h-4 w-4" aria-hidden="true" />
               <span>Mở phiếu trả lời</span>
@@ -203,7 +203,7 @@ export function OmrAnswerSheet({
                 type="button"
                 disabled={isSubmitting}
                 onClick={onRequestSubmit}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -244,7 +244,7 @@ export function OmrAnswerSheet({
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Đóng phiếu trả lời"
-                className="flex h-11 w-11 items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

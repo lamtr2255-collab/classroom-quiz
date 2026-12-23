@@ -190,21 +190,21 @@ export function LoginClient({
   };
 
   return (
-    <div className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--ink-primary)] bg-[var(--bg-surface)] p-6 shadow-xs sm:p-8">
+    <div className="ds-card p-5 sm:p-7">
       {/* Mode Switcher Tabs */}
       <div
         role="tablist"
         aria-label="Chọn chế độ tài khoản"
-        className="grid grid-cols-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-desk)] p-1"
+        className="grid grid-cols-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--color-mint)]/60 p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'login'}
           onClick={() => handleTabSwitch('login')}
-          className={`min-h-[44px] rounded-[4px] px-3 text-sm font-semibold transition-colors ${
+          className={`min-h-[42px] rounded-[8px] px-3 text-sm font-semibold transition-colors ${
             activeTab === 'login'
-              ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-2xs'
+              ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           }`}
         >
@@ -215,9 +215,9 @@ export function LoginClient({
           role="tab"
           aria-selected={activeTab === 'register'}
           onClick={() => handleTabSwitch('register')}
-          className={`min-h-[44px] rounded-[4px] px-3 text-sm font-semibold transition-colors ${
+          className={`min-h-[42px] rounded-[8px] px-3 text-sm font-semibold transition-colors ${
             activeTab === 'register'
-              ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-2xs'
+              ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs'
               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           }`}
         >
@@ -228,7 +228,7 @@ export function LoginClient({
       {!supabaseConfigured && (
         <div
           role="status"
-          className="mt-4 flex items-start gap-2.5 rounded-[6px] border border-[var(--state-warn)] bg-[var(--state-warn-soft)] px-3.5 py-3 text-xs text-[var(--state-warn)]"
+          className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-[var(--state-warn)] bg-[var(--state-warn-soft)] px-3.5 py-3 text-xs text-[var(--state-warn)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
@@ -241,7 +241,7 @@ export function LoginClient({
       {errorMessage && (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-[6px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-3.5 py-3 text-sm text-[var(--state-wrong)]"
+          className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-3.5 py-3 text-sm text-[var(--state-wrong)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{errorMessage}</span>
@@ -259,7 +259,7 @@ export function LoginClient({
                 type="button"
                 onClick={() => handleRoleSwitch('student')}
                 aria-pressed={role === 'student'}
-                className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[6px] border px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border px-3 py-2 text-sm font-semibold transition-colors ${
                   role === 'student'
                     ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)]'
                     : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]'
@@ -272,7 +272,7 @@ export function LoginClient({
                 type="button"
                 onClick={() => handleRoleSwitch('teacher')}
                 aria-pressed={role === 'teacher'}
-                className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[6px] border px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border px-3 py-2 text-sm font-semibold transition-colors ${
                   role === 'teacher'
                     ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)]'
                     : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]'
@@ -309,7 +309,7 @@ export function LoginClient({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Nguyễn Văn An"
-                className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
               />
             </div>
           </div>
@@ -336,7 +336,7 @@ export function LoginClient({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ban@truonghoc.edu.vn"
-              className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
             />
           </div>
         </div>
@@ -366,13 +366,13 @@ export function LoginClient({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Tối thiểu 8 ký tự"
-              className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-11 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+              className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-11 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -402,13 +402,13 @@ export function LoginClient({
               value={studentCode}
               onChange={(e) => setStudentCode(e.target.value)}
               placeholder="Ví dụ: SV2026001"
-              className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
             />
           </div>
         )}
 
         {activeTab === 'register' && role === 'teacher' && (
-          <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5">
+          <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5">
             <label
               htmlFor="auth-invite-code"
               className="block text-sm font-medium text-[var(--ink-primary)]"
@@ -432,13 +432,13 @@ export function LoginClient({
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
                 placeholder="Nhập mã mời Giảng viên"
-                className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-11 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2.5 pr-11 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowInviteCode((prev) => !prev)}
                 aria-label={showInviteCode ? 'Ẩn mã mời' : 'Hiện mã mời'}
-                className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
               >
                 {showInviteCode ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -453,7 +453,7 @@ export function LoginClient({
         <button
           type="submit"
           disabled={submitting || googleLoading}
-          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -482,7 +482,7 @@ export function LoginClient({
         type="button"
         onClick={handleGoogleLogin}
         disabled={!supabaseConfigured || submitting || googleLoading}
-        className="flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {googleLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

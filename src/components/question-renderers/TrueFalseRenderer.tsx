@@ -86,7 +86,7 @@ export function TrueFalseRenderer({
               aria-checked={isSelected}
               disabled={disabled || isRevealed}
               onClick={() => onSelect(choice.value)}
-              className={`flex min-h-[60px] items-center justify-center gap-3 rounded-[6px] border px-4 py-3 text-base font-bold transition-colors disabled:cursor-default ${cardClass}`}
+              className={`flex min-h-[60px] items-center justify-center gap-3 rounded-[10px] border px-4 py-3 text-base font-bold transition-colors disabled:cursor-default ${cardClass}`}
             >
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${keyClass}`}
@@ -114,12 +114,12 @@ export function TrueFalseRenderer({
       {isRevealed && (
         <div className="pt-1">
           {feedback.isCorrect ? (
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
+            <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Chính xác
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-wrong-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-wrong)]">
+            <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-wrong-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-wrong)]">
               <XCircle className="h-4 w-4" aria-hidden="true" />
               Chưa đúng — Đáp án đúng: {feedback.correctValue ? 'Đúng' : 'Sai'}
             </span>

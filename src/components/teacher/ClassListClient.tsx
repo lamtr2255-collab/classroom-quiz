@@ -254,7 +254,7 @@ export function ClassListClient({
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--ink-primary)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[14px] shadow-xs p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
@@ -277,7 +277,7 @@ export function ClassListClient({
               setCreateError(null);
               setIsCreateOpen(true);
             }}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Tạo lớp học mới</span>
@@ -286,25 +286,25 @@ export function ClassListClient({
 
         {/* Summary Metrics Strip */}
         <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-line)] pt-4 sm:grid-cols-4">
-          <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
+          <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
             <p className="text-xs text-[var(--ink-muted)]">Lớp đang mở</p>
             <p className="mt-0.5 font-serif text-xl font-bold text-[var(--ink-primary)] tabular-nums">
               {counts.active}
             </p>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
+          <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
             <p className="text-xs text-[var(--ink-muted)]">Đã lưu trữ</p>
             <p className="mt-0.5 font-serif text-xl font-bold text-[var(--ink-secondary)] tabular-nums">
               {counts.archived}
             </p>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
+          <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
             <p className="text-xs text-[var(--ink-muted)]">Học viên đang học</p>
             <p className="mt-0.5 font-serif text-xl font-bold text-[var(--accent-cobalt)] tabular-nums">
               {counts.totalStudents}
             </p>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
+          <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
             <p className="text-xs text-[var(--ink-muted)]">Tổng số bài giao</p>
             <p className="mt-0.5 font-serif text-xl font-bold text-[var(--state-correct)] tabular-nums">
               {counts.totalAssignments}
@@ -317,7 +317,7 @@ export function ClassListClient({
       {banner && (
         <div
           role={banner.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-start justify-between gap-3 rounded-[6px] border px-4 py-3 text-sm ${
+          className={`flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-sm ${
             banner.type === 'success'
               ? 'border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
               : 'border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] text-[var(--state-wrong)]'
@@ -343,7 +343,7 @@ export function ClassListClient({
       )}
 
       {/* Filter & Search Toolbar */}
-      <section className="flex flex-col gap-3 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-[14px] shadow-xs p-4 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="tablist"
           aria-label="Lọc trạng thái lớp học"
@@ -364,7 +364,7 @@ export function ClassListClient({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.key)}
-                className={`min-h-[44px] cursor-pointer rounded-[6px] px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] cursor-pointer rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
                     ? 'bg-[var(--accent-cobalt)] text-white'
                     : 'border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--accent-cobalt-soft)] hover:text-[var(--accent-cobalt)]'
@@ -387,14 +387,14 @@ export function ClassListClient({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm theo tên lớp, môn học, mã lớp..."
             aria-label="Tìm kiếm lớp học"
-            className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:bg-[var(--bg-surface)]"
+            className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:bg-[var(--bg-surface)]"
           />
         </div>
       </section>
 
       {/* Class Cards Grid */}
       {filteredClasses.length === 0 ? (
-        <section className="rounded-[4px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-10 text-center">
+        <section className="rounded-[8px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-10 text-center">
           <QrCode
             className="mx-auto h-10 w-10 text-[var(--ink-muted)]"
             aria-hidden="true"
@@ -413,7 +413,7 @@ export function ClassListClient({
             <button
               type="button"
               onClick={() => setIsCreateOpen(true)}
-              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+              className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Tạo lớp đầu tiên</span>
@@ -431,7 +431,7 @@ export function ClassListClient({
             return (
               <article
                 key={cls.id}
-                className={`flex flex-col justify-between rounded-[4px] border bg-[var(--bg-surface)] p-5 transition-colors ${
+                className={`flex flex-col justify-between rounded-[8px] border bg-[var(--bg-surface)] p-5 transition-colors ${
                   cls.isArchived
                     ? 'border-[var(--border-line)] opacity-85'
                     : 'border-[var(--border-line)] border-l-[3px] border-l-[var(--accent-cobalt)]'
@@ -442,17 +442,17 @@ export function ClassListClient({
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {cls.subject && (
-                          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
+                          <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
                             <BookOpen className="h-3 w-3" aria-hidden="true" />
                             {cls.subject}
                           </span>
                         )}
                         {cls.isArchived ? (
-                          <span className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+                          <span className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
                             Đã lưu trữ
                           </span>
                         ) : (
-                          <span className="rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                          <span className="rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
                             Đang mở
                           </span>
                         )}
@@ -468,7 +468,7 @@ export function ClassListClient({
                     </div>
 
                     {/* Quick Join Code Badge */}
-                    <div className="shrink-0 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-right">
+                    <div className="shrink-0 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-right">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                         Mã lớp
                       </p>
@@ -481,7 +481,7 @@ export function ClassListClient({
                           onClick={() => handleCopyCode(cls.id, cls.joinCode)}
                           title="Sao chép mã lớp"
                           aria-label={`Sao chép mã lớp ${cls.joinCode}`}
-                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] text-[var(--ink-secondary)] hover:bg-[var(--accent-cobalt-soft)] hover:text-[var(--accent-cobalt)]"
+                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--accent-cobalt-soft)] hover:text-[var(--accent-cobalt)]"
                         >
                           {isCopied ? (
                             <Check
@@ -522,7 +522,7 @@ export function ClassListClient({
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-line)] pt-3.5">
                   <Link
                     href={`/teacher/classes/${cls.id}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-cobalt-dark)] transition-colors hover:bg-[var(--accent-cobalt)] hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-cobalt-dark)] transition-colors hover:bg-[var(--accent-cobalt)] hover:text-white"
                   >
                     <span>Vào lớp &amp; QR</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -533,7 +533,7 @@ export function ClassListClient({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleToggleArchive(cls)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] disabled:opacity-50"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] disabled:opacity-50"
                     >
                       {isBusy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -550,7 +550,7 @@ export function ClassListClient({
                       disabled={isBusy}
                       onClick={() => handleDeleteClass(cls)}
                       aria-label={`Xóa lớp ${cls.name}`}
-                      className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] text-[var(--ink-muted)] transition-colors hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
+                      className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] text-[var(--ink-muted)] transition-colors hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -570,7 +570,7 @@ export function ClassListClient({
           aria-labelledby="create-class-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
         >
-          <div className="w-full max-w-lg rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
+          <div className="w-full max-w-lg rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
             <div className="flex items-center justify-between border-b border-[var(--border-line)] px-5 py-4">
               <h2
                 id="create-class-title"
@@ -582,7 +582,7 @@ export function ClassListClient({
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
                 aria-label="Đóng hộp thoại"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -592,7 +592,7 @@ export function ClassListClient({
               {createError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
+                  className="flex items-start gap-2 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{createError}</span>
@@ -615,7 +615,7 @@ export function ClassListClient({
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="VD: Tin học Đại cương — K68 Nhóm 02"
-                  className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
                 />
               </div>
 
@@ -633,11 +633,11 @@ export function ClassListClient({
                   value={newSubject}
                   onChange={(e) => setNewSubject(e.target.value)}
                   placeholder="VD: Nhập môn Khoa học Máy tính"
-                  className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
                 />
               </div>
 
-              <p className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
+              <p className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
                 Hệ thống sẽ tự động sinh mã lớp 6 ký tự duy nhất (không chứa các ký
                 tự dễ nhầm lẫn như 0, O, 1, I, L) cùng mã QR để chiếu trên lớp.
               </p>
@@ -646,14 +646,14 @@ export function ClassListClient({
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="min-h-[44px] cursor-pointer rounded-[6px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]"
+                  className="min-h-[44px] cursor-pointer rounded-[10px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
                 >
                   {isCreating && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

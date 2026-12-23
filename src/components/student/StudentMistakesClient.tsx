@@ -351,10 +351,10 @@ export function StudentMistakesClient({
   return (
     <div className="space-y-5">
       {/* Header Paper Sheet */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--state-warn)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[8px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--state-warn)] bg-[var(--bg-surface)] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-warn-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-warn)]">
+            <div className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-warn-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-warn)]">
               <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sổ lỗi sai cá nhân</span>
             </div>
@@ -371,7 +371,7 @@ export function StudentMistakesClient({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/student/progress"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Tiến độ</span>
@@ -380,7 +380,7 @@ export function StudentMistakesClient({
               type="button"
               onClick={handleRefreshNotebook}
               disabled={isRefreshing}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
             >
               {isRefreshing ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -394,7 +394,7 @@ export function StudentMistakesClient({
 
         {/* Session Mastery Bar */}
         {totalMistakes > 0 && (
-          <div className="mt-4 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
+          <div className="mt-4 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles
@@ -438,7 +438,7 @@ export function StudentMistakesClient({
         {refreshError && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
+            className="mt-4 flex items-start gap-2 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
           >
             <AlertCircle
               className="mt-0.5 h-4 w-4 shrink-0"
@@ -452,7 +452,7 @@ export function StudentMistakesClient({
       {/* Filter Bar */}
       <section
         aria-label="Bộ lọc dạng câu hỏi"
-        className="flex flex-wrap items-center gap-2 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3"
+        className="flex flex-wrap items-center gap-2 rounded-[14px] shadow-xs p-3"
       >
         <span className="inline-flex items-center gap-1.5 px-1.5 text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
           <Filter className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,7 +467,7 @@ export function StudentMistakesClient({
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveFilter(option.value)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-sm font-semibold transition-colors tabular-nums ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-sm font-semibold transition-colors tabular-nums ${
                 isActive
                   ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                   : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -490,7 +490,7 @@ export function StudentMistakesClient({
 
       {/* Mistake Drill Cards */}
       {totalMistakes === 0 ? (
-        <section className="rounded-[4px] border border-[var(--state-correct)]/30 bg-[var(--bg-surface)] p-8 text-center">
+        <section className="rounded-[8px] border border-[var(--state-correct)]/30 bg-[var(--bg-surface)] p-8 text-center">
           <CheckCircle2
             className="mx-auto h-10 w-10 text-[var(--state-correct)]"
             aria-hidden="true"
@@ -505,28 +505,28 @@ export function StudentMistakesClient({
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/student/progress"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
             >
               <span>Xem bảng tiến độ</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/student/join"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
             >
               <span>Vào lớp học</span>
             </Link>
           </div>
         </section>
       ) : filteredMistakes.length === 0 ? (
-        <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-6 text-center">
+        <section className="rounded-[14px] shadow-xs p-6 text-center">
           <p className="text-sm font-semibold text-[var(--ink-primary)]">
             Không có câu sai nào thuộc dạng câu hỏi đã chọn.
           </p>
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] px-4 py-2 text-sm font-semibold text-[var(--accent-cobalt-dark)]"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] px-4 py-2 text-sm font-semibold text-[var(--accent-cobalt-dark)]"
           >
             <span>Xem tất cả {totalMistakes} câu sai</span>
           </button>
@@ -547,7 +547,7 @@ export function StudentMistakesClient({
             return (
               <article
                 key={item.assignmentItemId}
-                className={`rounded-[4px] border bg-[var(--bg-surface)] p-4 sm:p-5 ${
+                className={`rounded-[8px] border bg-[var(--bg-surface)] p-4 sm:p-5 ${
                   isMasteredInSession
                     ? 'border-[var(--state-correct)]/50'
                     : 'border-[var(--border-line)]'
@@ -557,21 +557,21 @@ export function StudentMistakesClient({
                 <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-line)] pb-3">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-[4px] bg-[var(--ink-primary)] px-2 py-0.5 text-xs font-bold text-white tabular-nums">
+                      <span className="rounded-[8px] bg-[var(--ink-primary)] px-2 py-0.5 text-xs font-bold text-white tabular-nums">
                         Câu {idx + 1}
                       </span>
-                      <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                      <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
                         {TYPE_BADGE_LABELS[item.itemType]}
                       </span>
-                      <span className="rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
+                      <span className="rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
                         {item.topic}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-wrong)] tabular-nums">
+                      <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-wrong)] tabular-nums">
                         <XCircle className="h-3 w-3" aria-hidden="true" />
                         <span>Sai {item.wrongCount} lần</span>
                       </span>
                       {isMasteredInSession && (
-                        <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                        <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                           <span>Đã sửa đúng</span>
                         </span>
@@ -657,7 +657,7 @@ export function StudentMistakesClient({
                 {cardError && (
                   <div
                     role="alert"
-                    className="mt-3 flex items-start gap-2 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3 py-2 text-xs font-medium text-[var(--state-wrong)]"
+                    className="mt-3 flex items-start gap-2 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3 py-2 text-xs font-medium text-[var(--state-wrong)]"
                   >
                     <AlertCircle
                       className="mt-0.5 h-4 w-4 shrink-0"
@@ -674,7 +674,7 @@ export function StudentMistakesClient({
                       type="button"
                       disabled={!canSubmit}
                       onClick={() => handleCheckMistake(item)}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isChecking ? (
                         <Loader2
@@ -692,7 +692,7 @@ export function StudentMistakesClient({
                     <button
                       type="button"
                       onClick={() => handleRetryCard(item.assignmentItemId)}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
                       <span>Thử làm lại</span>
@@ -701,7 +701,7 @@ export function StudentMistakesClient({
 
                   <Link
                     href={`/student/assignments/${item.assignmentId}`}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
                   >
                     <span>Mở bài tập gốc</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

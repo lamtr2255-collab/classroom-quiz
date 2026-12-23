@@ -7,11 +7,13 @@ import { Loader2, LogOut } from 'lucide-react';
 interface LogoutButtonProps {
   className?: string;
   compact?: boolean;
+  tone?: 'light' | 'sidebar';
 }
 
 export function LogoutButton({
   className = '',
   compact = false,
+  tone = 'light',
 }: LogoutButtonProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -27,16 +29,21 @@ export function LogoutButton({
     }
   };
 
+  const toneClasses =
+    tone === 'sidebar'
+      ? 'border-white/30 bg-white/15 text-white hover:border-white/50 hover:bg-white/25 hover:text-white'
+      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)]';
+
   return (
     <button
       type="button"
       onClick={handleLogout}
       disabled={loading}
       aria-label="Đăng xuất"
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${toneClasses} ${className}`}
     >
       {loading ? (
-        <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+        <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
       ) : (
         <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}

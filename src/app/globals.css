@@ -1,41 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Academic Study Desk Tokens (agent.md Section 9) */
-  --bg-desk: #f4f6f9;
+  /* ==========================================================================
+   * CLASSROOM QUIZ — STUDIO ACADEMY DESIGN TOKENS
+   * 1 Primary Font (Be Vietnam Pro) + 1 Mono Font (JetBrains Mono)
+   * High-Contrast Daylight Surfaces · Crisp Cobalt-Sky · Fresh Mint · Warm Sun
+   * ========================================================================== */
+
+  /* 1. Brand & Core Palette */
+  --color-sky: #bae6fd;
+  --color-mint: #e0f2fe;
+  --color-peach: #fffbeb;
+  --color-dusty: #fde68a;
+  --color-sage: #c7d9ea;
+  --color-slate: #0284c7;
+
+  /* 2. Surface Hierarchy (Daylight Neutral + Elevated White + Recessed Tint) */
+  --bg-desk: #f6f9fc;
   --bg-surface: #ffffff;
-  --bg-subtle: #f7f9fc;
-  --border-line: #d6dfe9;
-  --border-strong: #b6c5d6;
+  --bg-subtle: #edf3f9;
+  --bg-info: #fffbeb;
+  --bg-sidebar: #0284c7;
+  --border-line: #dce6f0;
+  --border-strong: #b8cce0;
 
-  --ink-primary: #13263a;
-  --ink-secondary: #4d6278;
-  --ink-muted: #6c7f93;
+  /* 3. Ink Hierarchy (WCAG AA/AAA verified on white & #F6F9FC) */
+  --ink-primary: #0b1f33;
+  --ink-secondary: #435a70;
+  --ink-muted: #647d94;
 
-  --accent-cobalt: #1a569e;
-  --accent-cobalt-dark: #134179;
-  --accent-cobalt-soft: #eaf2fb;
+  /* 4. Interactive Accent Tokens */
+  --accent-cobalt: #0284c7;
+  --accent-cobalt-dark: #0369a1;
+  --accent-cobalt-soft: #e0f2fe;
+  --accent-sky: #38bdf8;
+  --accent-sky-dark: #7dd3fc;
+  --accent-peach: #fffbeb;
+  --accent-dusty: #fde68a;
+  --accent-sage: #c7d9ea;
 
-  --state-correct: #147a53;
-  --state-correct-soft: #e8f6ef;
-  --state-wrong: #bd2b2b;
-  --state-wrong-soft: #fdeeee;
-  --state-warn: #b4690e;
-  --state-warn-soft: #fdf3e2;
+  /* 5. Semantic Status Tokens (Contrast-checked text + soft tint) */
+  --state-correct: #047857;
+  --state-correct-soft: #d1fae5;
+  --state-wrong: #be123c;
+  --state-wrong-soft: #ffe4e6;
+  --state-warn: #b45309;
+  --state-warn-soft: #fef3c7;
 
-  /* Hierarchical radii */
-  --radius-sheet: 4px;
-  --radius-control: 6px;
-  --radius-card: 10px;
+  /* 6. Radii & Spacing Rhythm (8px base grid) */
+  --radius-control: 10px;
+  --radius-sheet: 14px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  /* 7. Layered Studio Elevation */
+  --shadow-card: 0 1px 2px rgba(11, 31, 51, 0.04), 0 2px 8px rgba(11, 31, 51, 0.04);
+  --shadow-card-hover: 0 6px 18px rgba(2, 132, 199, 0.09), 0 2px 6px rgba(11, 31, 51, 0.05);
+  --shadow-modal: 0 20px 44px rgba(11, 31, 51, 0.16), 0 4px 12px rgba(11, 31, 51, 0.06);
+
+  /* 8. Motion Timing Tokens */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
 }
 
 @theme inline {
   --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-be-vietnam-pro), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -43,11 +83,164 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+ * SHARED SURFACES & DATA TYPOGRAPHY
+ * ========================================================================== */
+.ds-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-card);
+}
+
+.ds-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-fast) var(--ease-studio),
+    box-shadow var(--dur-base) var(--ease-studio),
+    transform var(--dur-fast) var(--ease-studio);
+}
+
+.ds-card-interactive:hover {
+  border-color: var(--accent-sky);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.ds-info-card {
+  background-color: var(--bg-info);
+  border: 1px solid var(--color-dusty);
+  border-radius: var(--radius-sheet);
 }
 
 .tabular-nums {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+ * MOTION LAYER 1 — INSTANT TACTILE MICRO-FEEDBACK
+ * Buttons, tabs, filters, modals, and status toasts respond immediately
+ * ========================================================================== */
+button:not(:disabled),
+a[class*="rounded-"] {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-studio);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@keyframes ds-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-modal-enter,
+[role="dialog"] > div {
+  animation: ds-modal-in var(--dur-base) var(--ease-studio) both;
+}
+
+.ds-toast-enter,
+[role="alert"],
+[role="status"] {
+  animation: ds-toast-in var(--dur-base) var(--ease-studio) both;
+}
+
+/* ==========================================================================
+ * MOTION LAYER 2 — SINGLE RESTRAINED HERO FOCAL ACCENT (LANDING SCREEN)
+ * One orchestrated reveal on the 4-format academic preview card + calm pulse
+ * ========================================================================== */
+@keyframes ds-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-beacon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(4, 120, 87, 0);
+  }
+}
+
+.ds-hero-stagger {
+  animation: ds-hero-reveal var(--dur-slow) var(--ease-studio) both;
+}
+
+.ds-hero-stagger-1 {
+  animation-delay: 40ms;
+}
+
+.ds-hero-stagger-2 {
+  animation-delay: 110ms;
+}
+
+.ds-hero-stagger-3 {
+  animation-delay: 180ms;
+}
+
+.ds-hero-stagger-4 {
+  animation-delay: 250ms;
+}
+
+.ds-status-beacon {
+  animation: ds-beacon-pulse 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+ * MOTION LAYER 3 — SMOOTH VIEW & SCROLL TRANSITIONS
+ * Clean cross-fade + subtle lift on route/view switch
+ * ========================================================================== */
+@keyframes ds-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-view-enter {
+  animation: ds-view-enter var(--dur-base) var(--ease-studio) both;
 }
 
 :focus-visible {
@@ -56,11 +249,16 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

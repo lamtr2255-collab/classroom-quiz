@@ -194,7 +194,7 @@ function renderAssignmentCell(
 ) {
   if (!cell) {
     return (
-      <span className="inline-flex rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+      <span className="inline-flex rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
         Chưa làm
       </span>
     );
@@ -207,7 +207,7 @@ function renderAssignmentCell(
   if (isFlashcardOnly) {
     if (cell.status === 'not_started') {
       return (
-        <span className="inline-flex rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+        <span className="inline-flex rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
           Chưa ôn
         </span>
       );
@@ -217,7 +217,7 @@ function renderAssignmentCell(
     return (
       <div className="flex flex-col items-center gap-0.5">
         <span
-          className={`inline-flex rounded-[4px] border px-2 py-0.5 text-xs font-semibold tabular-nums ${
+          className={`inline-flex rounded-[8px] border px-2 py-0.5 text-xs font-semibold tabular-nums ${
             isDone
               ? 'border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
               : 'border-[var(--state-warn)]/30 bg-[var(--state-warn-soft)] text-[var(--state-warn)]'
@@ -234,7 +234,7 @@ function renderAssignmentCell(
 
   if (cell.status === 'not_started') {
     return (
-      <span className="inline-flex rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+      <span className="inline-flex rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
         Chưa làm
       </span>
     );
@@ -243,7 +243,7 @@ function renderAssignmentCell(
   if (cell.status === 'in_progress') {
     return (
       <div className="flex flex-col items-center gap-0.5">
-        <span className="inline-flex rounded-[4px] border border-[var(--state-warn)]/30 bg-[var(--state-warn-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-warn)]">
+        <span className="inline-flex rounded-[8px] border border-[var(--state-warn)]/30 bg-[var(--state-warn-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-warn)]">
           Đang làm
         </span>
         {cell.flashcardTotal > 0 && (
@@ -258,7 +258,7 @@ function renderAssignmentCell(
   return (
     <div className="flex flex-col items-center gap-0.5">
       <span
-        className={`inline-flex min-w-[54px] justify-center rounded-[4px] border px-2 py-0.5 text-xs font-bold tabular-nums ${getScoreBadgeClasses(
+        className={`inline-flex min-w-[54px] justify-center rounded-[8px] border px-2 py-0.5 text-xs font-bold tabular-nums ${getScoreBadgeClasses(
           cell.bestScore10
         )}`}
       >
@@ -485,7 +485,7 @@ export function ClassProgressClient({
           type="button"
           onClick={handleRefresh}
           disabled={isRefreshing}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-60"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -496,17 +496,17 @@ export function ClassProgressClient({
       </div>
 
       {/* Header Bar with Class Info & Export Actions */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--ink-primary)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[14px] shadow-xs p-5 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {analytics.classInfo.subject && (
-                <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
+                <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   {analytics.classInfo.subject}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
                 <span>Mã lớp:</span>
                 <span className="font-mono tracking-wider tabular-nums">
                   {analytics.classInfo.joinCode}
@@ -529,7 +529,7 @@ export function ClassProgressClient({
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={`/api/reports/${classId}/export?format=xlsx`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--state-correct)]/35 bg-[var(--state-correct-soft)] px-4 py-2 text-sm font-semibold text-[var(--state-correct)] transition-colors hover:bg-[var(--state-correct)] hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[var(--state-correct)]/35 bg-[var(--state-correct-soft)] px-4 py-2 text-sm font-semibold text-[var(--state-correct)] transition-colors hover:bg-[var(--state-correct)] hover:text-white"
             >
               <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
               <span>Xuất Excel (.xlsx)</span>
@@ -537,7 +537,7 @@ export function ClassProgressClient({
 
             <a
               href={`/api/reports/${classId}/export?format=pdf`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>Xuất PDF (.pdf)</span>
@@ -549,7 +549,7 @@ export function ClassProgressClient({
       {refreshError && (
         <div
           role="alert"
-          className="flex items-start justify-between gap-3 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-4 py-3 text-sm text-[var(--state-wrong)]"
+          className="flex items-start justify-between gap-3 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-4 py-3 text-sm text-[var(--state-wrong)]"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle
@@ -574,7 +574,7 @@ export function ClassProgressClient({
         aria-label="Chỉ số tổng quan lớp học"
         className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
       >
-        <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+        <div className="rounded-[14px] shadow-xs p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[var(--ink-secondary)]">
               Sĩ số
@@ -592,7 +592,7 @@ export function ClassProgressClient({
           </p>
         </div>
 
-        <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+        <div className="rounded-[14px] shadow-xs p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[var(--ink-secondary)]">
               Điểm TB lớp
@@ -614,7 +614,7 @@ export function ClassProgressClient({
           </p>
         </div>
 
-        <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+        <div className="rounded-[14px] shadow-xs p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[var(--ink-secondary)]">
               Tỷ lệ hoàn thành
@@ -632,7 +632,7 @@ export function ClassProgressClient({
           </p>
         </div>
 
-        <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+        <div className="rounded-[14px] shadow-xs p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[var(--ink-secondary)]">
               Flashcard đã thuộc
@@ -651,7 +651,7 @@ export function ClassProgressClient({
         </div>
 
         <div
-          className={`rounded-[4px] border p-4 ${
+          className={`rounded-[8px] border p-4 ${
             analytics.summary.notStartedCount > 0
               ? 'border-[var(--state-warn)]/35 bg-[var(--state-warn-soft)]/50'
               : 'border-[var(--border-line)] bg-[var(--bg-surface)]'
@@ -685,7 +685,7 @@ export function ClassProgressClient({
         </div>
 
         <div
-          className={`rounded-[4px] border p-4 ${
+          className={`rounded-[8px] border p-4 ${
             analytics.summary.belowPassingCount > 0
               ? 'border-[var(--state-wrong)]/35 bg-[var(--state-wrong-soft)]/50'
               : 'border-[var(--border-line)] bg-[var(--bg-surface)]'
@@ -720,7 +720,7 @@ export function ClassProgressClient({
       </section>
 
       {/* Main Workspace Tabs */}
-      <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)]">
+      <section className="rounded-[14px] shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-line)] px-5 py-3">
           <div
             role="tablist"
@@ -732,7 +732,7 @@ export function ClassProgressClient({
               role="tab"
               aria-selected={activeTab === 'matrix'}
               onClick={() => setActiveTab('matrix')}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === 'matrix'
                   ? 'bg-[var(--accent-cobalt)] text-white'
                   : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
@@ -741,7 +741,7 @@ export function ClassProgressClient({
               <Table2 className="h-4 w-4" aria-hidden="true" />
               <span>Ma trận tiến độ lớp</span>
               <span
-                className={`rounded-[4px] px-1.5 py-0.5 text-xs tabular-nums ${
+                className={`rounded-[8px] px-1.5 py-0.5 text-xs tabular-nums ${
                   activeTab === 'matrix'
                     ? 'bg-white/20 text-white'
                     : 'bg-[var(--bg-desk)] text-[var(--ink-primary)]'
@@ -756,7 +756,7 @@ export function ClassProgressClient({
               role="tab"
               aria-selected={activeTab === 'item_analysis'}
               onClick={() => setActiveTab('item_analysis')}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === 'item_analysis'
                   ? 'bg-[var(--accent-cobalt)] text-white'
                   : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
@@ -765,7 +765,7 @@ export function ClassProgressClient({
               <BarChart3 className="h-4 w-4" aria-hidden="true" />
               <span>Phân tích câu hỏi</span>
               <span
-                className={`rounded-[4px] px-1.5 py-0.5 text-xs tabular-nums ${
+                className={`rounded-[8px] px-1.5 py-0.5 text-xs tabular-nums ${
                   activeTab === 'item_analysis'
                     ? 'bg-white/20 text-white'
                     : 'bg-[var(--bg-desk)] text-[var(--ink-primary)]'
@@ -802,7 +802,7 @@ export function ClassProgressClient({
                       key={pill.id}
                       type="button"
                       onClick={() => setMatrixFilter(pill.id)}
-                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         isActive
                           ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                           : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -810,7 +810,7 @@ export function ClassProgressClient({
                     >
                       <span>{pill.label}</span>
                       <span
-                        className={`rounded-[4px] px-1.5 py-0.5 text-[11px] tabular-nums ${
+                        className={`rounded-[8px] px-1.5 py-0.5 text-[11px] tabular-nums ${
                           isActive
                             ? 'bg-white/20 text-white'
                             : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
@@ -834,7 +834,7 @@ export function ClassProgressClient({
                   onChange={(e) => setStudentSearch(e.target.value)}
                   placeholder="Tìm theo họ tên, MSSV, email..."
                   aria-label="Tìm học viên theo tên hoặc mã số"
-                  className="min-h-[40px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                  className="min-h-[40px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                 />
               </div>
             </div>
@@ -865,7 +865,7 @@ export function ClassProgressClient({
             </div>
 
             {analytics.students.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
                 <Users
                   className="mx-auto h-9 w-9 text-[var(--ink-muted)]"
                   aria-hidden="true"
@@ -883,7 +883,7 @@ export function ClassProgressClient({
                 </p>
               </div>
             ) : filteredStudents.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
                 <p className="text-sm font-semibold text-[var(--ink-primary)]">
                   Không có học viên nào khớp với bộ lọc hiện tại.
                 </p>
@@ -893,13 +893,13 @@ export function ClassProgressClient({
                     setMatrixFilter('all');
                     setStudentSearch('');
                   }}
-                  className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+                  className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                 >
                   Đặt lại bộ lọc
                 </button>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-[6px] border border-[var(--border-line)]">
+              <div className="overflow-x-auto rounded-[10px] border border-[var(--border-line)]">
                 <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[var(--border-line)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--ink-secondary)]">
@@ -944,12 +944,12 @@ export function ClassProgressClient({
                               </span>
                               <div className="flex flex-wrap items-center justify-center gap-1">
                                 <span
-                                  className={`rounded-[4px] border px-1.5 py-0.5 text-[10px] font-semibold ${modeMeta.className}`}
+                                  className={`rounded-[8px] border px-1.5 py-0.5 text-[10px] font-semibold ${modeMeta.className}`}
                                 >
                                   {modeMeta.label}
                                 </span>
                                 {!col.isPublished && (
-                                  <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                                  <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
                                     Nháp
                                   </span>
                                 )}
@@ -982,7 +982,7 @@ export function ClassProgressClient({
                               </button>
                               <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--ink-muted)]">
                                 {student.studentCode && (
-                                  <span className="rounded-[4px] bg-[var(--bg-desk)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums">
+                                  <span className="rounded-[8px] bg-[var(--bg-desk)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums">
                                     {student.studentCode}
                                   </span>
                                 )}
@@ -1010,7 +1010,7 @@ export function ClassProgressClient({
 
                         <td className="px-3 py-3 text-right tabular-nums">
                           <span
-                            className={`inline-flex min-w-[54px] justify-center rounded-[4px] border px-2 py-0.5 text-xs font-bold ${getScoreBadgeClasses(
+                            className={`inline-flex min-w-[54px] justify-center rounded-[8px] border px-2 py-0.5 text-xs font-bold ${getScoreBadgeClasses(
                               student.averageBestScore10
                             )}`}
                           >
@@ -1105,7 +1105,7 @@ export function ClassProgressClient({
                       key={pill.id}
                       type="button"
                       onClick={() => setItemTypeFilter(pill.id)}
-                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         isActive
                           ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                           : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -1113,7 +1113,7 @@ export function ClassProgressClient({
                     >
                       <span>{pill.label}</span>
                       <span
-                        className={`rounded-[4px] px-1.5 py-0.5 text-[11px] tabular-nums ${
+                        className={`rounded-[8px] px-1.5 py-0.5 text-[11px] tabular-nums ${
                           isActive
                             ? 'bg-white/20 text-white'
                             : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
@@ -1132,7 +1132,7 @@ export function ClassProgressClient({
                     value={assignmentFilterId}
                     onChange={(e) => setAssignmentFilterId(e.target.value)}
                     aria-label="Lọc theo bài giao"
-                    className="min-h-[40px] rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="min-h-[40px] rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   >
                     <option value="all">Tất cả bài giao</option>
                     {analytics.assignments.map((col) => (
@@ -1154,14 +1154,14 @@ export function ClassProgressClient({
                     onChange={(e) => setItemSearch(e.target.value)}
                     placeholder="Tìm nội dung câu hỏi..."
                     aria-label="Tìm theo nội dung câu hỏi"
-                    className="min-h-[40px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="min-h-[40px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {analytics.itemAnalysis.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
                 <Layers
                   className="mx-auto h-9 w-9 text-[var(--ink-muted)]"
                   aria-hidden="true"
@@ -1175,7 +1175,7 @@ export function ClassProgressClient({
                 </p>
               </div>
             ) : filteredItems.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
                 <p className="text-sm font-semibold text-[var(--ink-primary)]">
                   Không tìm thấy câu hỏi phù hợp với bộ lọc.
                 </p>
@@ -1194,16 +1194,16 @@ export function ClassProgressClient({
                   return (
                     <article
                       key={item.assignmentItemId}
-                      className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                      className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
                     >
                       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-[4px] bg-[var(--bg-desk)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink-secondary)] tabular-nums">
+                            <span className="rounded-[8px] bg-[var(--bg-desk)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink-secondary)] tabular-nums">
                               #{idx + 1}
                             </span>
                             <span
-                              className={`rounded-[4px] border px-2 py-0.5 text-xs font-semibold ${typeMeta.className}`}
+                              className={`rounded-[8px] border px-2 py-0.5 text-xs font-semibold ${typeMeta.className}`}
                             >
                               {typeMeta.label}
                             </span>
@@ -1247,7 +1247,7 @@ export function ClassProgressClient({
                           </div>
 
                           <div className="grid grid-cols-3 gap-1.5 text-center text-xs tabular-nums">
-                            <div className="rounded-[4px] bg-[var(--state-wrong-soft)] px-2 py-1">
+                            <div className="rounded-[8px] bg-[var(--state-wrong-soft)] px-2 py-1">
                               <p className="text-[10px] text-[var(--ink-secondary)]">
                                 Sai
                               </p>
@@ -1255,7 +1255,7 @@ export function ClassProgressClient({
                                 {item.wrongCount}
                               </p>
                             </div>
-                            <div className="rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-1">
+                            <div className="rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-1">
                               <p className="text-[10px] text-[var(--ink-secondary)]">
                                 Đúng
                               </p>
@@ -1263,7 +1263,7 @@ export function ClassProgressClient({
                                 {item.correctCount}
                               </p>
                             </div>
-                            <div className="rounded-[4px] bg-[var(--bg-subtle)] px-2 py-1">
+                            <div className="rounded-[8px] bg-[var(--bg-subtle)] px-2 py-1">
                               <p className="text-[10px] text-[var(--ink-secondary)]">
                                 Tổng lượt
                               </p>
@@ -1284,7 +1284,7 @@ export function ClassProgressClient({
                               toggleFillBlankPanel(item.assignmentItemId)
                             }
                             aria-expanded={isExpanded}
-                            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--accent-cobalt-soft)] hover:text-[var(--accent-cobalt)]"
+                            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[10px] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--accent-cobalt-soft)] hover:text-[var(--accent-cobalt)]"
                           >
                             <AlertTriangle
                               className="h-3.5 w-3.5 text-[var(--state-warn)]"
@@ -1311,7 +1311,7 @@ export function ClassProgressClient({
                           </button>
 
                           {isExpanded && (
-                            <div className="mt-2.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
+                            <div className="mt-2.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
                               {item.topWrongFillBlankAnswers.length === 0 ? (
                                 <p className="text-xs text-[var(--ink-muted)]">
                                   Chưa ghi nhận từ điền sai nào (hoặc học viên
@@ -1323,7 +1323,7 @@ export function ClassProgressClient({
                                     Top từ sai đã gom nhóm theo chuẩn hóa tiếng
                                     Việt (NFC)
                                   </p>
-                                  <ul className="divide-y divide-[var(--border-line)] rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)]">
+                                  <ul className="divide-y divide-[var(--border-line)] rounded-[14px] shadow-xs">
                                     {item.topWrongFillBlankAnswers.map(
                                       (entry) => {
                                         const share =
@@ -1352,7 +1352,7 @@ export function ClassProgressClient({
                                               )}
                                             </div>
                                             <div className="flex items-center gap-2 tabular-nums">
-                                              <span className="rounded-[4px] bg-[var(--state-wrong-soft)] px-2 py-0.5 font-bold text-[var(--state-wrong)]">
+                                              <span className="rounded-[8px] bg-[var(--state-wrong-soft)] px-2 py-0.5 font-bold text-[var(--state-wrong)]">
                                                 {entry.count} lần
                                               </span>
                                               <span className="w-10 text-right text-[11px] text-[var(--ink-muted)]">
@@ -1407,7 +1407,7 @@ export function ClassProgressClient({
                 </h2>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
                   {selectedStudentRow.studentCode && (
-                    <span className="rounded-[4px] bg-[var(--bg-surface)] px-2 py-0.5 font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <span className="rounded-[8px] bg-[var(--bg-surface)] px-2 py-0.5 font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
                       MSSV: {selectedStudentRow.studentCode}
                     </span>
                   )}
@@ -1419,7 +1419,7 @@ export function ClassProgressClient({
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Đóng hồ sơ học viên"
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:bg-[var(--bg-desk)] hover:text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:bg-[var(--bg-desk)] hover:text-[var(--ink-primary)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -1436,12 +1436,12 @@ export function ClassProgressClient({
                   <span>Đang tải hồ sơ chi tiết học viên...</span>
                 </div>
               ) : studentDetailError ? (
-                <div className="rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] p-4 text-sm text-[var(--state-wrong)]">
+                <div className="rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] p-4 text-sm text-[var(--state-wrong)]">
                   <p className="font-semibold">{studentDetailError}</p>
                   <button
                     type="button"
                     onClick={() => loadStudentDetail(selectedStudentRow)}
-                    className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--state-wrong)]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[var(--state-wrong)] hover:bg-[var(--state-wrong-soft)]"
+                    className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--state-wrong)]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[var(--state-wrong)] hover:bg-[var(--state-wrong-soft)]"
                   >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Thử lại</span>
@@ -1451,7 +1451,7 @@ export function ClassProgressClient({
                 <>
                   {/* 4 Student KPIs */}
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
+                    <div className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
                       <p className="text-[11px] font-semibold text-[var(--ink-secondary)]">
                         Điểm TB
                       </p>
@@ -1466,7 +1466,7 @@ export function ClassProgressClient({
                       </p>
                     </div>
 
-                    <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
+                    <div className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
                       <p className="text-[11px] font-semibold text-[var(--ink-secondary)]">
                         Hoàn thành
                       </p>
@@ -1479,7 +1479,7 @@ export function ClassProgressClient({
                       </p>
                     </div>
 
-                    <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
+                    <div className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
                       <p className="text-[11px] font-semibold text-[var(--ink-secondary)]">
                         Flashcard
                       </p>
@@ -1492,7 +1492,7 @@ export function ClassProgressClient({
                       </p>
                     </div>
 
-                    <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
+                    <div className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3">
                       <p className="text-[11px] font-semibold text-[var(--ink-secondary)]">
                         Tham gia lớp
                       </p>
@@ -1514,7 +1514,7 @@ export function ClassProgressClient({
                       Phân bổ theo chủ đề (yếu nhất trước)
                     </h3>
                     {studentDetail.topicBreakdown.length === 0 ? (
-                      <p className="mt-2 rounded-[6px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-xs text-[var(--ink-muted)]">
+                      <p className="mt-2 rounded-[10px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-xs text-[var(--ink-muted)]">
                         Học viên chưa có lượt nộp bài chấm điểm nào trong lớp để
                         tổng hợp chủ đề.
                       </p>
@@ -1523,7 +1523,7 @@ export function ClassProgressClient({
                         {studentDetail.topicBreakdown.map((topic) => (
                           <div
                             key={topic.topic}
-                            className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3"
+                            className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3"
                           >
                             <div className="flex items-center justify-between gap-2 text-xs">
                               <span className="font-semibold text-[var(--ink-primary)]">
@@ -1563,7 +1563,7 @@ export function ClassProgressClient({
                       Lịch sử làm bài theo từng bài giao
                     </h3>
                     {studentDetail.assignmentHistory.length === 0 ? (
-                      <p className="mt-2 rounded-[6px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-xs text-[var(--ink-muted)]">
+                      <p className="mt-2 rounded-[10px] border border-dashed border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-xs text-[var(--ink-muted)]">
                         Lớp học chưa có bài giao nào.
                       </p>
                     ) : (
@@ -1573,18 +1573,18 @@ export function ClassProgressClient({
                           return (
                             <div
                               key={item.assignmentId}
-                              className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3.5"
+                              className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-3.5"
                             >
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="min-w-0">
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span
-                                      className={`rounded-[4px] border px-1.5 py-0.5 text-[10px] font-semibold ${modeMeta.className}`}
+                                      className={`rounded-[8px] border px-1.5 py-0.5 text-[10px] font-semibold ${modeMeta.className}`}
                                     >
                                       {modeMeta.label}
                                     </span>
                                     {!item.isPublished && (
-                                      <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                                      <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
                                         Bản nháp
                                       </span>
                                     )}
@@ -1597,20 +1597,20 @@ export function ClassProgressClient({
                                 <div className="text-right tabular-nums">
                                   {item.bestScore10 !== null ? (
                                     <span
-                                      className={`inline-flex rounded-[4px] border px-2 py-0.5 text-xs font-bold ${getScoreBadgeClasses(
+                                      className={`inline-flex rounded-[8px] border px-2 py-0.5 text-xs font-bold ${getScoreBadgeClasses(
                                         item.bestScore10
                                       )}`}
                                     >
                                       Cao nhất: {formatScore10(item.bestScore10)}
                                     </span>
                                   ) : item.flashcardTotal > 0 ? (
-                                    <span className="inline-flex rounded-[4px] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
+                                    <span className="inline-flex rounded-[8px] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
                                       Thẻ {item.flashcardMastered}/
                                       {item.flashcardTotal} (
                                       {item.flashcardMasteryPercent}%)
                                     </span>
                                   ) : (
-                                    <span className="inline-flex rounded-[4px] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                                    <span className="inline-flex rounded-[8px] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
                                       Chưa làm
                                     </span>
                                   )}
@@ -1618,7 +1618,7 @@ export function ClassProgressClient({
                               </div>
 
                               {item.attempts.length > 0 && (
-                                <ul className="mt-2.5 divide-y divide-[var(--border-line)] rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] text-xs">
+                                <ul className="mt-2.5 divide-y divide-[var(--border-line)] rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] text-xs">
                                   {item.attempts.map((att) => (
                                     <li
                                       key={att.attemptId}
@@ -1654,7 +1654,7 @@ export function ClassProgressClient({
                                               )}
                                             </span>
                                             <span
-                                              className={`rounded-[4px] border px-1.5 py-0.5 font-bold ${getScoreBadgeClasses(
+                                              className={`rounded-[8px] border px-1.5 py-0.5 font-bold ${getScoreBadgeClasses(
                                                 att.score10
                                               )}`}
                                             >

@@ -208,12 +208,12 @@ export function FlashcardRenderer({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-6">
+      <div className="rounded-[16px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-6">
         {/* Card header metadata */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1 rounded-[4px] border px-2.5 py-0.5 text-xs font-bold tabular-nums ${getBoxBadgeStyle(currentBox)}`}
+              className={`inline-flex items-center gap-1 rounded-[8px] border px-2.5 py-0.5 text-xs font-bold tabular-nums ${getBoxBadgeStyle(currentBox)}`}
             >
               {currentBox !== null ? `Hộp ${currentBox}/5` : 'Thẻ mới'}
             </span>
@@ -242,7 +242,7 @@ export function FlashcardRenderer({
           {hint && !isFlipped && (
             <div className="mt-4">
               {showHint ? (
-                <div className="inline-flex items-start gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--state-warn-soft)] px-3 py-2 text-sm text-[var(--ink-primary)]">
+                <div className="inline-flex items-start gap-2 rounded-[10px] border border-[var(--border-line)] bg-[var(--state-warn-soft)] px-3 py-2 text-sm text-[var(--ink-primary)]">
                   <Lightbulb
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--state-warn)]"
                     aria-hidden="true"
@@ -253,7 +253,7 @@ export function FlashcardRenderer({
                 <button
                   type="button"
                   onClick={() => setShowHint(true)}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--state-warn)] hover:text-[var(--state-warn)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--state-warn)] hover:text-[var(--state-warn)]"
                 >
                   <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                   Xem gợi ý
@@ -272,7 +272,7 @@ export function FlashcardRenderer({
               </p>
 
               {revealed.example && (
-                <div className="mt-4 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5">
+                <div className="mt-4 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-3.5">
                   <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
                     <Sparkles
                       className="h-3.5 w-3.5 text-[var(--accent-cobalt)]"
@@ -295,7 +295,7 @@ export function FlashcardRenderer({
             type="button"
             disabled={isFlipping}
             onClick={() => void handleFlip()}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[6px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60 sm:w-auto"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60 sm:w-auto"
           >
             {isFlipping ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -322,7 +322,7 @@ export function FlashcardRenderer({
       {errorMessage && (
         <div
           role="alert"
-          className="rounded-[6px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-medium text-[var(--state-wrong)]"
+          className="rounded-[10px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-medium text-[var(--state-wrong)]"
         >
           {errorMessage}
         </div>
@@ -331,7 +331,7 @@ export function FlashcardRenderer({
       {ratedNotice && (
         <div
           role="status"
-          className="flex items-center gap-2 rounded-[6px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--state-correct)]"
+          className="flex items-center gap-2 rounded-[10px] border border-[var(--state-correct)] bg-[var(--state-correct-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--state-correct)]"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{ratedNotice}</span>
@@ -353,7 +353,7 @@ export function FlashcardRenderer({
                   type="button"
                   disabled={submittingRating !== null}
                   onClick={() => void handleRate(btn.rating)}
-                  className={`flex min-h-[56px] flex-col items-center justify-center rounded-[6px] border-2 px-3 py-2.5 text-center transition-colors disabled:opacity-60 ${btn.className}`}
+                  className={`flex min-h-[56px] flex-col items-center justify-center rounded-[10px] border-2 px-3 py-2.5 text-center transition-colors disabled:opacity-60 ${btn.className}`}
                 >
                   <span className="flex items-center gap-1.5 text-sm font-bold">
                     {isBusy && (

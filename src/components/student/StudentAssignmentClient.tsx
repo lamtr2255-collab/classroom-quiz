@@ -696,7 +696,7 @@ export function StudentAssignmentClient({
 
   if (loading) {
     return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-8 text-center">
+      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-[14px] shadow-xs p-8 text-center">
         <Loader2
           className="h-8 w-8 animate-spin text-[var(--accent-cobalt)]"
           aria-hidden="true"
@@ -713,7 +713,7 @@ export function StudentAssignmentClient({
 
   if (loadError || !session) {
     return (
-      <div className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--state-wrong)] bg-[var(--bg-surface)] p-6">
+      <div className="rounded-[8px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--state-wrong)] bg-[var(--bg-surface)] p-6">
         <div className="flex items-start gap-3">
           <AlertTriangle
             className="mt-0.5 h-6 w-6 shrink-0 text-[var(--state-wrong)]"
@@ -729,7 +729,7 @@ export function StudentAssignmentClient({
             <div className="flex flex-wrap gap-2.5 pt-2">
               <Link
                 href="/student"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Quay lại trang Học viên
@@ -739,7 +739,7 @@ export function StudentAssignmentClient({
                   <button
                     type="button"
                     onClick={() => void startSession()}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     Thử lại
@@ -762,7 +762,7 @@ export function StudentAssignmentClient({
   return (
     <div className="space-y-5 pb-16 lg:pb-6">
       {/* Top Assignment Header Card */}
-      <header className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--accent-cobalt)] bg-[var(--bg-surface)] p-4 sm:p-5">
+      <header className="rounded-[14px] shadow-xs p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -774,11 +774,11 @@ export function StudentAssignmentClient({
                 {assignment.className}
               </Link>
               <span className="text-[var(--ink-muted)]">/</span>
-              <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold text-[var(--ink-secondary)]">
+              <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold text-[var(--ink-secondary)]">
                 {MODE_LABELS[assignment.mode] ?? assignment.mode}
               </span>
               {attempt && (
-                <span className="rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 font-bold text-[var(--accent-cobalt)] tabular-nums">
+                <span className="rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2 py-0.5 font-bold text-[var(--accent-cobalt)] tabular-nums">
                   Lượt #{attempt.attemptNumber}
                   {assignment.maxAttempts
                     ? ` / ${assignment.maxAttempts}`
@@ -803,7 +803,7 @@ export function StudentAssignmentClient({
             <div
               role="timer"
               aria-live={isTimerWarning ? 'assertive' : 'off'}
-              className={`flex shrink-0 items-center gap-2 rounded-[6px] border px-3.5 py-2 tabular-nums ${
+              className={`flex shrink-0 items-center gap-2 rounded-[10px] border px-3.5 py-2 tabular-nums ${
                 isTimerWarning
                   ? 'border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] text-[var(--state-wrong)]'
                   : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
@@ -837,7 +837,7 @@ export function StudentAssignmentClient({
               role="tab"
               aria-selected={activeSection === 'questions'}
               onClick={() => setActiveSection('questions')}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 activeSection === 'questions'
                   ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                   : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -854,7 +854,7 @@ export function StudentAssignmentClient({
               role="tab"
               aria-selected={activeSection === 'flashcards'}
               onClick={() => setActiveSection('flashcards')}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border px-3.5 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 activeSection === 'flashcards'
                   ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                   : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -873,7 +873,7 @@ export function StudentAssignmentClient({
       {timedOutNotice && isAttemptOpen && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-semibold text-[var(--state-wrong)]"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-semibold text-[var(--state-wrong)]"
         >
           <span className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -883,7 +883,7 @@ export function StudentAssignmentClient({
             <button
               type="button"
               onClick={() => void handleSubmitAttempt()}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-[var(--state-wrong)] px-3 py-1.5 text-xs font-bold text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[var(--state-wrong)] px-3 py-1.5 text-xs font-bold text-white"
             >
               Nộp ngay
             </button>
@@ -895,7 +895,7 @@ export function StudentAssignmentClient({
       {actionError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-[6px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-medium text-[var(--state-wrong)]"
+          className="flex items-start gap-2.5 rounded-[10px] border border-[var(--state-wrong)] bg-[var(--state-wrong-soft)] px-4 py-3 text-sm font-medium text-[var(--state-wrong)]"
         >
           <AlertTriangle
             className="mt-0.5 h-4 w-4 shrink-0"
@@ -911,7 +911,7 @@ export function StudentAssignmentClient({
         activeSection === 'questions' && (
           <section
             aria-label="Kết quả bài làm"
-            className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 sm:p-6"
+            className="rounded-[14px] shadow-xs p-5 sm:p-6"
           >
             <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
@@ -936,7 +936,7 @@ export function StudentAssignmentClient({
                 </div>
 
                 <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-correct-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--state-correct)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-correct-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--state-correct)]">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
                     {attempt.status === 'submitted'
                       ? 'Đã nộp bài thành công'
@@ -964,7 +964,7 @@ export function StudentAssignmentClient({
                   <button
                     type="button"
                     onClick={() => void startSession()}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     Làm lại lượt mới
@@ -972,7 +972,7 @@ export function StudentAssignmentClient({
                 )}
                 <Link
                   href="/student"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                   Về trang Học viên
                 </Link>
@@ -980,7 +980,7 @@ export function StudentAssignmentClient({
             </div>
 
             {!answersRevealed && (
-              <div className="mt-4 flex items-start gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
+              <div className="mt-4 flex items-start gap-2 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
                 <Lock
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--state-warn)]"
                   aria-hidden="true"
@@ -1002,14 +1002,14 @@ export function StudentAssignmentClient({
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_272px]">
           <div className="space-y-4">
             {/* Active Question Paper Sheet */}
-            <article className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:p-6">
+            <article className="rounded-[14px] shadow-xs p-4 sm:p-6">
               {/* Question Header Bar */}
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-[4px] bg-[var(--accent-cobalt)] px-2.5 py-1 text-xs font-bold text-white tabular-nums">
+                  <span className="inline-flex items-center rounded-[8px] bg-[var(--accent-cobalt)] px-2.5 py-1 text-xs font-bold text-white tabular-nums">
                     Câu {currentQuestionIdx + 1} / {gradableItems.length}
                   </span>
-                  <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                  <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
                     {ITEM_TYPE_LABELS[currentQuestion.itemType]}
                   </span>
                   <span className="text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
@@ -1021,7 +1021,7 @@ export function StudentAssignmentClient({
                   type="button"
                   onClick={() => handleToggleFlag(currentQuestion.id)}
                   aria-pressed={Boolean(flaggedIds[currentQuestion.id])}
-                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     flaggedIds[currentQuestion.id]
                       ? 'border-[var(--state-warn)] bg-[var(--state-warn-soft)] text-[var(--state-warn)]'
                       : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--state-warn)] hover:text-[var(--state-warn)]'
@@ -1114,7 +1114,7 @@ export function StudentAssignmentClient({
                     type="button"
                     disabled={checkingItemId === currentQuestion.id}
                     onClick={() => void handleCheckCurrentItem()}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] px-4 py-2 text-sm font-bold text-[var(--accent-cobalt)] transition-colors hover:bg-[var(--accent-cobalt)] hover:text-white disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] px-4 py-2 text-sm font-bold text-[var(--accent-cobalt)] transition-colors hover:bg-[var(--accent-cobalt)] hover:text-white disabled:opacity-60"
                   >
                     {checkingItemId === currentQuestion.id ? (
                       <Loader2
@@ -1138,7 +1138,7 @@ export function StudentAssignmentClient({
                 onClick={() =>
                   setCurrentQuestionIdx((idx) => Math.max(0, idx - 1))
                 }
-                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Câu trước</span>
@@ -1152,7 +1152,7 @@ export function StudentAssignmentClient({
                       Math.min(gradableItems.length - 1, idx + 1)
                     )
                   }
-                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-cobalt-dark)]"
                 >
                   <span>Câu tiếp theo</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1162,7 +1162,7 @@ export function StudentAssignmentClient({
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => setConfirmSubmitOpen(true)}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[6px] bg-[var(--state-correct)] px-5 py-2 text-sm font-bold text-white transition-colors hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[10px] bg-[var(--state-correct)] px-5 py-2 text-sm font-bold text-white transition-colors hover:opacity-90 disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Hoàn tất & Nộp bài</span>
@@ -1175,7 +1175,7 @@ export function StudentAssignmentClient({
             </div>
 
             {/* Desktop Keyboard Shortcut Hint Bar */}
-            <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2 text-[11px] text-[var(--ink-muted)] lg:flex">
+            <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2 text-[11px] text-[var(--ink-muted)] lg:flex">
               <span>
                 <strong className="text-[var(--ink-secondary)]">Phím tắt:</strong>
               </span>
@@ -1195,7 +1195,7 @@ export function StudentAssignmentClient({
 
             {/* Previous Attempts History Switcher */}
             {session.previousAttempts.length > 0 && (
-              <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4">
+              <div className="rounded-[14px] shadow-xs p-4">
                 <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-secondary)]">
                   Các lượt làm bài trước đây
                 </h3>
@@ -1205,7 +1205,7 @@ export function StudentAssignmentClient({
                       key={hist.id}
                       type="button"
                       onClick={() => void handleLoadHistoricalAttempt(hist.id)}
-                      className={`inline-flex min-h-[40px] items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
+                      className={`inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
                         attempt?.id === hist.id
                           ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)]'
                           : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-cobalt)]'
@@ -1244,7 +1244,7 @@ export function StudentAssignmentClient({
       {activeSection === 'flashcards' && flashcardItems.length > 0 && (
         <section aria-label="Ôn tập Flashcard SRS" className="space-y-4">
           {/* Deck Mastery Summary Strip */}
-          <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 sm:p-5">
+          <div className="rounded-[14px] shadow-xs p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -1298,7 +1298,7 @@ export function StudentAssignmentClient({
                     setFlashcardFilter(tab.key);
                     setCurrentCardIdx(0);
                   }}
-                  className={`inline-flex min-h-[40px] items-center rounded-[6px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
+                  className={`inline-flex min-h-[40px] items-center rounded-[10px] border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
                     flashcardFilter === tab.key
                       ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
                       : 'border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]'
@@ -1337,7 +1337,7 @@ export function StudentAssignmentClient({
                   onClick={() =>
                     setCurrentCardIdx((idx) => Math.max(0, idx - 1))
                   }
-                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Thẻ trước</span>
@@ -1351,7 +1351,7 @@ export function StudentAssignmentClient({
                       Math.min(filteredFlashcards.length - 1, idx + 1)
                     )
                   }
-                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <span>Thẻ tiếp theo</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1359,7 +1359,7 @@ export function StudentAssignmentClient({
               </div>
             </div>
           ) : (
-            <div className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-8 text-center">
+            <div className="rounded-[16px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-8 text-center">
               <Sparkles
                 className="mx-auto h-8 w-8 text-[var(--state-correct)]"
                 aria-hidden="true"
@@ -1377,7 +1377,7 @@ export function StudentAssignmentClient({
                   setFlashcardFilter('all');
                   setCurrentCardIdx(0);
                 }}
-                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
               >
                 Xem tất cả thẻ
               </button>
@@ -1396,7 +1396,7 @@ export function StudentAssignmentClient({
           onClick={() => setConfirmSubmitOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 shadow-lg sm:p-6"
+            className="w-full max-w-md rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 shadow-lg sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <h2
@@ -1414,7 +1414,7 @@ export function StudentAssignmentClient({
             </p>
 
             {unansweredCount > 0 && (
-              <div className="mt-3 flex items-start gap-2 rounded-[6px] border border-[var(--state-warn)] bg-[var(--state-warn-soft)] px-3 py-2.5 text-xs font-semibold text-[var(--state-warn)]">
+              <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-[var(--state-warn)] bg-[var(--state-warn-soft)] px-3 py-2.5 text-xs font-semibold text-[var(--state-warn)]">
                 <AlertTriangle
                   className="mt-0.5 h-4 w-4 shrink-0"
                   aria-hidden="true"
@@ -1436,7 +1436,7 @@ export function StudentAssignmentClient({
               <button
                 type="button"
                 onClick={() => setConfirmSubmitOpen(false)}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 Quay lại kiểm tra
               </button>
@@ -1444,7 +1444,7 @@ export function StudentAssignmentClient({
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => void handleSubmitAttempt()}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

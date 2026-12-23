@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Be_Vietnam_Pro, Lora } from 'next/font/google';
+import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -9,17 +9,17 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: 'swap',
 });
 
-const lora = Lora({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'vietnamese'],
-  weight: ['600', '700'],
-  variable: '--font-lora',
+  weight: ['500', '600', '700'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Classroom Quiz — Quản lý câu hỏi & Theo dõi tiến độ học viên',
+  title: 'Classroom Quiz — Nền tảng học tập & đánh giá học thuật',
   description:
-    'Hệ thống quản lý câu hỏi 4 dạng (Trắc nghiệm 4 đáp án, Đúng/Sai, Điền từ, Flashcard) và theo dõi tiến độ học tập hai chiều cho Giảng viên và Học viên.',
+    'Hệ thống quản lý ngân hàng câu hỏi 4 dạng (Trắc nghiệm 4 đáp án, Đúng/Sai, Điền từ, Flashcard) và theo dõi tiến độ học tập hai chiều cho Giảng viên và Học viên.',
 };
 
 export default function RootLayout({
@@ -28,7 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} ${lora.variable}`}>
+    <html
+      lang="vi"
+      className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen">{children}</body>
     </html>
   );

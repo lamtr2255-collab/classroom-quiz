@@ -496,23 +496,23 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
       </div>
 
       {/* Top Class Header + QR Join Card */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--ink-primary)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[14px] shadow-xs p-5 sm:p-6">
         <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
           <div className="flex flex-col justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 {classInfo.subject && (
-                  <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--accent-cobalt-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
+                  <span className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--accent-cobalt-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-cobalt-dark)]">
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     {classInfo.subject}
                   </span>
                 )}
                 {classInfo.isArchived ? (
-                  <span className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-desk)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+                  <span className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-desk)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
                     Đã lưu trữ
                   </span>
                 ) : (
-                  <span className="rounded-[4px] bg-[var(--state-correct-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                  <span className="rounded-[8px] bg-[var(--state-correct-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
                     Đang mở ghi danh
                   </span>
                 )}
@@ -523,7 +523,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               </h1>
 
               {/* Join Code + Copy Link Box */}
-              <div className="mt-4 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
+              <div className="mt-4 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
@@ -538,7 +538,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     <button
                       type="button"
                       onClick={() => handleCopy('code', classInfo.joinCode)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)]"
                     >
                       {copiedField === 'code' ? (
                         <Check
@@ -556,7 +556,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     <button
                       type="button"
                       onClick={() => handleCopy('url', initialDetail.joinUrl)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
                     >
                       {copiedField === 'url' ? (
                         <Check className="h-4 w-4" aria-hidden="true" />
@@ -572,7 +572,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   </div>
                 </div>
 
-                <p className="mt-2.5 break-all rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-secondary)]">
+                <p className="mt-2.5 break-all rounded-[14px] shadow-xs px-3 py-1.5 font-mono text-xs text-[var(--ink-secondary)]">
                   {initialDetail.joinUrl}
                 </p>
               </div>
@@ -581,7 +581,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
             <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-line)] pt-4">
               <Link
                 href={`/teacher/classes/${classInfo.id}/progress`}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--ink-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--ink-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
               >
                 <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Ma trận tiến độ &amp; Báo cáo</span>
@@ -594,7 +594,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   setEditSubject(classInfo.subject);
                   setIsEditClassOpen(true);
                 }}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Sửa thông tin lớp</span>
@@ -604,7 +604,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 type="button"
                 disabled={busyId === 'archive'}
                 onClick={handleToggleArchive}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
               >
                 {busyId === 'archive' ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -621,8 +621,8 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
           </div>
 
           {/* Local QR PNG Data URL Preview rendered safely via img tag */}
-          <div className="flex flex-col items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-center">
-            <div className="rounded-[6px] border border-[var(--border-line)] bg-white p-2">
+          <div className="flex flex-col items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4 text-center">
+            <div className="rounded-[10px] border border-[var(--border-line)] bg-white p-2">
               <img
                 src={initialDetail.qrDataUrl}
                 alt={`Mã QR tham gia lớp ${classInfo.name}`}
@@ -637,7 +637,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
             <a
               href={initialDetail.qrDataUrl}
               download={`qr-lop-${classInfo.joinCode}.png`}
-              className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+              className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Tải ảnh QR (.png)</span>
@@ -650,7 +650,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
       {banner && (
         <div
           role={banner.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-start justify-between gap-3 rounded-[6px] border px-4 py-3 text-sm ${
+          className={`flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-sm ${
             banner.type === 'success'
               ? 'border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
               : 'border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] text-[var(--state-wrong)]'
@@ -676,7 +676,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
       )}
 
       {/* Tabs Navigation */}
-      <section className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)]">
+      <section className="rounded-[14px] shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-line)] px-5 py-3">
           <div role="tablist" aria-label="Quản trị lớp học" className="flex gap-2">
             <button
@@ -684,7 +684,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               role="tab"
               aria-selected={activeTab === 'assignments'}
               onClick={() => setActiveTab('assignments')}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === 'assignments'
                   ? 'bg-[var(--accent-cobalt)] text-white'
                   : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
@@ -693,7 +693,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>Bài giao</span>
               <span
-                className={`rounded-[4px] px-1.5 py-0.5 text-xs tabular-nums ${
+                className={`rounded-[8px] px-1.5 py-0.5 text-xs tabular-nums ${
                   activeTab === 'assignments'
                     ? 'bg-white/20 text-white'
                     : 'bg-[var(--bg-desk)] text-[var(--ink-primary)]'
@@ -708,7 +708,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               role="tab"
               aria-selected={activeTab === 'members'}
               onClick={() => setActiveTab('members')}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold transition-colors ${
                 activeTab === 'members'
                   ? 'bg-[var(--accent-cobalt)] text-white'
                   : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
@@ -717,7 +717,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               <Users className="h-4 w-4" aria-hidden="true" />
               <span>Học viên</span>
               <span
-                className={`rounded-[4px] px-1.5 py-0.5 text-xs tabular-nums ${
+                className={`rounded-[8px] px-1.5 py-0.5 text-xs tabular-nums ${
                   activeTab === 'members'
                     ? 'bg-white/20 text-white'
                     : 'bg-[var(--bg-desk)] text-[var(--ink-primary)]'
@@ -735,7 +735,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 setCreateAssignmentError(null);
                 setIsCreateAssignmentOpen(true);
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Tạo bài giao mới</span>
@@ -747,7 +747,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
         {activeTab === 'assignments' && (
           <div className="p-5">
             {assignments.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
                 <Layers
                   className="mx-auto h-9 w-9 text-[var(--ink-muted)]"
                   aria-hidden="true"
@@ -765,7 +765,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     setCreateAssignmentError(null);
                     setIsCreateAssignmentOpen(true);
                   }}
-                  className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                  className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   <span>Tạo bài giao đầu tiên</span>
@@ -779,22 +779,22 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   return (
                     <article
                       key={assignment.id}
-                      className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                      className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
-                              className={`rounded-[4px] border px-2 py-0.5 text-xs font-semibold ${modeMeta.badgeClass}`}
+                              className={`rounded-[8px] border px-2 py-0.5 text-xs font-semibold ${modeMeta.badgeClass}`}
                             >
                               {modeMeta.label}
                             </span>
                             {assignment.isPublished ? (
-                              <span className="rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                              <span className="rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
                                 Đã phát hành
                               </span>
                             ) : (
-                              <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
+                              <span className="rounded-[8px] border border-[var(--border-line)] bg-[var(--bg-desk)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-muted)]">
                                 Bản nháp
                               </span>
                             )}
@@ -848,7 +848,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                           <Link
                             href={`/teacher/classes/${classInfo.id}/assignments/${assignment.id}`}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)]"
                           >
                             <span>Soạn đề &amp; Câu hỏi</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -858,7 +858,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleTogglePublish(assignment)}
-                            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
+                            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
                           >
                             {isBusy ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -877,7 +877,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                             disabled={isBusy}
                             onClick={() => handleDeleteAssignment(assignment)}
                             aria-label={`Xóa bài giao ${assignment.title}`}
-                            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] text-[var(--ink-muted)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
+                            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] text-[var(--ink-muted)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -917,13 +917,13 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   onChange={(e) => setMemberSearch(e.target.value)}
                   placeholder="Tìm họ tên, mã SV, email..."
                   aria-label="Tìm học viên trong lớp"
-                  className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+                  className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                 />
               </div>
             </div>
 
             {filteredMembers.length === 0 ? (
-              <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
+              <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-10 text-center">
                 <Users
                   className="mx-auto h-9 w-9 text-[var(--ink-muted)]"
                   aria-hidden="true"
@@ -942,7 +942,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-[6px] border border-[var(--border-line)]">
+              <div className="overflow-x-auto rounded-[10px] border border-[var(--border-line)]">
                 <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                   <thead className="border-b border-[var(--border-line)] bg-[var(--bg-subtle)] text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                     <tr>
@@ -977,11 +977,11 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                           </td>
                           <td className="px-4 py-3">
                             {member.status === 'active' ? (
-                              <span className="inline-flex rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
+                              <span className="inline-flex rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-correct)]">
                                 Đang học
                               </span>
                             ) : (
-                              <span className="inline-flex rounded-[4px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-wrong)]">
+                              <span className="inline-flex rounded-[8px] bg-[var(--state-wrong-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--state-wrong)]">
                                 Đã mời khỏi lớp
                               </span>
                             )}
@@ -994,7 +994,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                                 onClick={() =>
                                   handleMemberAction(member, 'removed')
                                 }
-                                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-wrong)] hover:bg-[var(--state-wrong)] hover:text-white disabled:opacity-50"
+                                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-wrong)] hover:bg-[var(--state-wrong)] hover:text-white disabled:opacity-50"
                               >
                                 {isBusy ? (
                                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1010,7 +1010,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                                 onClick={() =>
                                   handleMemberAction(member, 'active')
                                 }
-                                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-correct)] hover:bg-[var(--state-correct)] hover:text-white disabled:opacity-50"
+                                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-correct)] hover:bg-[var(--state-correct)] hover:text-white disabled:opacity-50"
                               >
                                 {isBusy ? (
                                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1040,7 +1040,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
           aria-labelledby="edit-class-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
         >
-          <div className="w-full max-w-lg rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
+          <div className="w-full max-w-lg rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
             <div className="flex items-center justify-between border-b border-[var(--border-line)] px-5 py-4">
               <h2
                 id="edit-class-title"
@@ -1052,7 +1052,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 type="button"
                 onClick={() => setIsEditClassOpen(false)}
                 aria-label="Đóng hộp thoại"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -1073,7 +1073,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   maxLength={120}
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
                 />
               </div>
               <div>
@@ -1089,21 +1089,21 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   maxLength={120}
                   value={editSubject}
                   onChange={(e) => setEditSubject(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
                 />
               </div>
               <div className="flex justify-end gap-2.5 border-t border-[var(--border-line)] pt-4">
                 <button
                   type="button"
                   onClick={() => setIsEditClassOpen(false)}
-                  className="min-h-[44px] cursor-pointer rounded-[6px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)]"
+                  className="min-h-[44px] cursor-pointer rounded-[10px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)]"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingClass}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
                 >
                   {isSavingClass && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -1124,7 +1124,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
           aria-labelledby="create-assignment-title"
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/45 p-4"
         >
-          <div className="my-8 w-full max-w-xl rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
+          <div className="my-8 w-full max-w-xl rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] shadow-xl">
             <div className="flex items-center justify-between border-b border-[var(--border-line)] px-5 py-4">
               <h2
                 id="create-assignment-title"
@@ -1136,7 +1136,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 type="button"
                 onClick={() => setIsCreateAssignmentOpen(false)}
                 aria-label="Đóng hộp thoại"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -1146,7 +1146,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
               {createAssignmentError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-[6px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
+                  className="flex items-start gap-2 rounded-[10px] border border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] px-3.5 py-2.5 text-sm text-[var(--state-wrong)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{createAssignmentError}</span>
@@ -1169,7 +1169,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="VD: Kiểm tra Chương 1 — Kiến trúc Máy tính"
-                  className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
                 />
               </div>
 
@@ -1187,7 +1187,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
                   placeholder="Ghi chú ngắn cho học viên trước khi làm bài..."
-                  className="mt-1.5 w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+                  className="mt-1.5 w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
                 />
               </div>
 
@@ -1205,7 +1205,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     onChange={(e) =>
                       setNewMode(e.target.value as ClassAssignmentMode)
                     }
-                    className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
                   >
                     <option value="practice">Luyện tập (Practice)</option>
                     <option value="exam">Đề kiểm tra (Exam — không Flashcard)</option>
@@ -1229,7 +1229,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     onChange={(e) =>
                       setNewShowPolicy(e.target.value as ClassShowAnswerPolicy)
                     }
-                    className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
                   >
                     <option value="after_submit">Sau khi học viên nộp bài</option>
                     <option value="immediate">Hiển thị ngay khi luyện tập</option>
@@ -1254,7 +1254,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     value={newTimeLimit}
                     onChange={(e) => setNewTimeLimit(e.target.value)}
                     placeholder="Không giới hạn"
-                    className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
                   />
                 </div>
 
@@ -1273,7 +1273,7 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     value={newMaxAttempts}
                     onChange={(e) => setNewMaxAttempts(e.target.value)}
                     placeholder="Không giới hạn"
-                    className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
                   />
                 </div>
 
@@ -1289,12 +1289,12 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                     type="datetime-local"
                     value={newDueAt}
                     onChange={(e) => setNewDueAt(e.target.value)}
-                    className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-2.5 py-2 text-sm tabular-nums"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-2.5 py-2 text-sm tabular-nums"
                   />
                 </div>
               </div>
 
-              <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2 text-sm text-[var(--ink-primary)]">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3.5 py-2 text-sm text-[var(--ink-primary)]">
                 <input
                   type="checkbox"
                   checked={newIsPublished}
@@ -1311,14 +1311,14 @@ export function ClassDetailClient({ initialDetail }: ClassDetailClientProps) {
                 <button
                   type="button"
                   onClick={() => setIsCreateAssignmentOpen(false)}
-                  className="min-h-[44px] cursor-pointer rounded-[6px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)]"
+                  className="min-h-[44px] cursor-pointer rounded-[10px] border border-[var(--border-line)] px-4 py-2 text-sm font-semibold text-[var(--ink-secondary)]"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={isCreatingAssignment}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
                 >
                   {isCreatingAssignment && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -572,12 +572,12 @@ export function AssignmentBuilderClient({
 
         <div className="flex flex-wrap items-center gap-2">
           {assignment.isPublished ? (
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--state-correct-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-correct)]">
+            <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--state-correct-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--state-correct)]">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Đã phát hành tới học viên
             </span>
           ) : (
-            <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)]">
+            <span className="rounded-[14px] shadow-xs px-3 py-1.5 text-xs font-semibold text-[var(--ink-muted)]">
               Đang ở Bản nháp
             </span>
           )}
@@ -586,7 +586,7 @@ export function AssignmentBuilderClient({
             type="button"
             disabled={isSavingSettings}
             onClick={handleQuickPublishToggle}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-50 ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-50 ${
               assignment.isPublished
                 ? 'border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
                 : 'bg-[var(--state-correct)] text-white hover:opacity-90'
@@ -608,7 +608,7 @@ export function AssignmentBuilderClient({
       {banner && (
         <div
           role={banner.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-start justify-between gap-3 rounded-[6px] border px-4 py-3 text-sm ${
+          className={`flex items-start justify-between gap-3 rounded-[10px] border px-4 py-3 text-sm ${
             banner.type === 'success'
               ? 'border-[var(--state-correct)]/30 bg-[var(--state-correct-soft)] text-[var(--state-correct)]'
               : 'border-[var(--state-wrong)]/30 bg-[var(--state-wrong-soft)] text-[var(--state-wrong)]'
@@ -634,7 +634,7 @@ export function AssignmentBuilderClient({
       )}
 
       {/* Assignment Settings Form */}
-      <section className="rounded-[4px] border border-[var(--border-line)] border-t-[3px] border-t-[var(--ink-primary)] bg-[var(--bg-surface)] p-5 sm:p-6">
+      <section className="rounded-[14px] shadow-xs p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
@@ -645,14 +645,14 @@ export function AssignmentBuilderClient({
             </h1>
           </div>
           <div className="flex flex-wrap gap-2 text-xs tabular-nums">
-            <span className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--ink-primary)]">
+            <span className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--ink-primary)]">
               Câu chấm điểm: {summaryStats.gradableCount}
             </span>
-            <span className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--accent-cobalt)]">
+            <span className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--accent-cobalt)]">
               Tổng điểm: {summaryStats.totalPoints}đ
             </span>
             {summaryStats.flashcardCount > 0 && (
-              <span className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--state-warn)]">
+              <span className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] px-3 py-1.5 font-semibold text-[var(--state-warn)]">
                 Flashcard: {summaryStats.flashcardCount} (0đ)
               </span>
             )}
@@ -676,7 +676,7 @@ export function AssignmentBuilderClient({
                 maxLength={200}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
               />
             </div>
 
@@ -691,7 +691,7 @@ export function AssignmentBuilderClient({
                 id="builder-mode"
                 value={mode}
                 onChange={(e) => setMode(e.target.value as AssignmentMode)}
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
               >
                 <option value="practice">Luyện tập (Practice)</option>
                 <option value="exam">Đề kiểm tra (Exam — cấm Flashcard)</option>
@@ -714,7 +714,7 @@ export function AssignmentBuilderClient({
               maxLength={2000}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 w-full rounded-[6px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
+              className="mt-1.5 w-full rounded-[10px] border border-[var(--border-line)] px-3.5 py-2 text-sm text-[var(--ink-primary)]"
             />
           </div>
 
@@ -734,7 +734,7 @@ export function AssignmentBuilderClient({
                 value={timeLimitMin}
                 onChange={(e) => setTimeLimitMin(e.target.value)}
                 placeholder="Không giới hạn"
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
               />
             </div>
 
@@ -753,7 +753,7 @@ export function AssignmentBuilderClient({
                 value={maxAttempts}
                 onChange={(e) => setMaxAttempts(e.target.value)}
                 placeholder="Không giới hạn"
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
               />
             </div>
 
@@ -769,7 +769,7 @@ export function AssignmentBuilderClient({
                 type="datetime-local"
                 value={dueAtInput}
                 onChange={(e) => setDueAtInput(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] px-3 py-2 text-sm tabular-nums"
               />
             </div>
 
@@ -786,7 +786,7 @@ export function AssignmentBuilderClient({
                 onChange={(e) =>
                   setShowAnswerPolicy(e.target.value as ShowAnswerPolicy)
                 }
-                className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                className="mt-1.5 min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)]"
               >
                 <option value="after_submit">Sau khi nộp bài</option>
                 <option value="immediate">Ngay lập tức</option>
@@ -809,7 +809,7 @@ export function AssignmentBuilderClient({
             <button
               type="submit"
               disabled={isSavingSettings}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[10px] bg-[var(--accent-cobalt)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:opacity-50"
             >
               {isSavingSettings ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -826,7 +826,7 @@ export function AssignmentBuilderClient({
       <div className="grid gap-6 lg:grid-cols-12">
         {/* LEFT COLUMN: Attached Snapshot Items */}
         <section className="space-y-4 lg:col-span-7">
-          <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5">
+          <div className="rounded-[14px] shadow-xs p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-line)] pb-3.5">
               <div>
                 <h2 className="font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -842,7 +842,7 @@ export function AssignmentBuilderClient({
                   type="button"
                   disabled={!isItemsDirty || isSavingItems}
                   onClick={handleSaveOrderAndPoints}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] px-3.5 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     isItemsDirty
                       ? 'bg-[var(--state-correct)] text-white hover:opacity-90'
                       : 'border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
@@ -861,7 +861,7 @@ export function AssignmentBuilderClient({
             </div>
 
             {/* Snapshot Immutability Notice */}
-            <div className="mt-3 flex items-start gap-2 rounded-[6px] border border-[var(--accent-cobalt)]/25 bg-[var(--accent-cobalt-soft)] px-3.5 py-2.5 text-xs text-[var(--accent-cobalt-dark)]">
+            <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-[var(--accent-cobalt)]/25 bg-[var(--accent-cobalt-soft)] px-3.5 py-2.5 text-xs text-[var(--accent-cobalt-dark)]">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 <strong>Cơ chế Snapshot bất biến:</strong> Mỗi câu hỏi gắn vào đây
@@ -871,7 +871,7 @@ export function AssignmentBuilderClient({
             </div>
 
             {items.length === 0 ? (
-              <div className="mt-4 rounded-[6px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
+              <div className="mt-4 rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-8 text-center">
                 <Layers
                   className="mx-auto h-9 w-9 text-[var(--ink-muted)]"
                   aria-hidden="true"
@@ -892,15 +892,15 @@ export function AssignmentBuilderClient({
                   return (
                     <li
                       key={item.id}
-                      className="rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4"
+                      className="rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex h-7 min-w-[2.5rem] items-center justify-center rounded-[4px] bg-[var(--ink-primary)] px-2 text-xs font-bold text-white tabular-nums">
+                          <span className="inline-flex h-7 min-w-[2.5rem] items-center justify-center rounded-[8px] bg-[var(--ink-primary)] px-2 text-xs font-bold text-white tabular-nums">
                             Câu {idx + 1}
                           </span>
                           <span
-                            className={`rounded-[4px] border px-2 py-0.5 text-xs font-semibold ${typeMeta.badgeClass}`}
+                            className={`rounded-[8px] border px-2 py-0.5 text-xs font-semibold ${typeMeta.badgeClass}`}
                           >
                             {typeMeta.label}
                           </span>
@@ -909,11 +909,11 @@ export function AssignmentBuilderClient({
                         <div className="flex flex-wrap items-center gap-1.5">
                           {/* Points control */}
                           {item.itemType === 'flashcard' ? (
-                            <span className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
+                            <span className="rounded-[14px] shadow-xs px-2.5 py-1 text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
                               0đ (Không chấm điểm)
                             </span>
                           ) : (
-                            <label className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2 py-1 text-xs font-semibold text-[var(--ink-secondary)]">
+                            <label className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2 py-1 text-xs font-semibold text-[var(--ink-secondary)]">
                               <span>Điểm:</span>
                               <input
                                 type="number"
@@ -935,7 +935,7 @@ export function AssignmentBuilderClient({
                             disabled={idx === 0}
                             onClick={() => handleMoveItem(idx, -1)}
                             aria-label={`Đưa câu ${idx + 1} lên trên`}
-                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] disabled:opacity-35"
+                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] disabled:opacity-35"
                           >
                             <ArrowUp className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -945,7 +945,7 @@ export function AssignmentBuilderClient({
                             disabled={idx === items.length - 1}
                             onClick={() => handleMoveItem(idx, 1)}
                             aria-label={`Đưa câu ${idx + 1} xuống dưới`}
-                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] disabled:opacity-35"
+                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] disabled:opacity-35"
                           >
                             <ArrowDown className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -955,7 +955,7 @@ export function AssignmentBuilderClient({
                             disabled={isRemoving}
                             onClick={() => handleRemoveItem(item)}
                             aria-label={`Gỡ câu ${idx + 1} khỏi bài`}
-                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
+                            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:border-[var(--state-wrong)]/40 hover:bg-[var(--state-wrong-soft)] hover:text-[var(--state-wrong)] disabled:opacity-50"
                           >
                             {isRemoving ? (
                               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -980,7 +980,7 @@ export function AssignmentBuilderClient({
                             return (
                               <li
                                 key={oIdx}
-                                className={`rounded-[4px] border px-2.5 py-1.5 text-xs ${
+                                className={`rounded-[8px] border px-2.5 py-1.5 text-xs ${
                                   isCorrect
                                     ? 'border-[var(--state-correct)]/40 bg-[var(--state-correct-soft)] font-semibold text-[var(--state-correct)]'
                                     : 'border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
@@ -997,7 +997,7 @@ export function AssignmentBuilderClient({
                       )}
 
                       {item.itemType === 'true_false' && (
-                        <p className="mt-2 inline-flex rounded-[4px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
+                        <p className="mt-2 inline-flex rounded-[8px] bg-[var(--state-correct-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--state-correct)]">
                           Đáp án đúng:{' '}
                           {item.answerPayloadSnapshot.correctValue
                             ? 'Đúng'
@@ -1007,14 +1007,14 @@ export function AssignmentBuilderClient({
 
                       {item.itemType === 'fill_blank' && (
                         <div className="mt-2 space-y-1 text-xs text-[var(--ink-secondary)]">
-                          <p className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono">
+                          <p className="rounded-[14px] shadow-xs px-2.5 py-1.5 font-mono">
                             {item.publicPayloadSnapshot.template}
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {item.answerPayloadSnapshot.blanks.map((b) => (
                               <span
                                 key={b.id}
-                                className="rounded-[4px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-correct)]"
+                                className="rounded-[8px] bg-[var(--state-correct-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--state-correct)]"
                               >
                                 {b.id}: {b.accepted.join(' / ')}
                               </span>
@@ -1025,7 +1025,7 @@ export function AssignmentBuilderClient({
 
                       {item.itemType === 'flashcard' && (
                         <div className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
-                          <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-2">
+                          <div className="rounded-[14px] shadow-xs p-2">
                             <span className="font-semibold text-[var(--ink-muted)]">
                               Mặt trước:
                             </span>{' '}
@@ -1033,7 +1033,7 @@ export function AssignmentBuilderClient({
                               {item.publicPayloadSnapshot.front}
                             </span>
                           </div>
-                          <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-2">
+                          <div className="rounded-[14px] shadow-xs p-2">
                             <span className="font-semibold text-[var(--ink-muted)]">
                               Mặt sau:
                             </span>{' '}
@@ -1065,7 +1065,7 @@ export function AssignmentBuilderClient({
 
         {/* RIGHT COLUMN: Question Bank Picker */}
         <section className="lg:col-span-5">
-          <div className="rounded-[4px] border border-[var(--border-line)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-6">
+          <div className="rounded-[14px] shadow-xs p-5 lg:sticky lg:top-6">
             <div className="flex items-start justify-between gap-2 border-b border-[var(--border-line)] pb-3.5">
               <div>
                 <h2 className="font-serif text-lg font-bold text-[var(--ink-primary)]">
@@ -1085,7 +1085,7 @@ export function AssignmentBuilderClient({
 
             {/* Domain Mode Guardrail Hint */}
             {assignment.mode === 'exam' && (
-              <div className="mt-3 flex items-start gap-2 rounded-[6px] border border-[var(--state-warn)]/35 bg-[var(--state-warn-soft)] px-3 py-2 text-xs text-[var(--state-warn)]">
+              <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-[var(--state-warn)]/35 bg-[var(--state-warn-soft)] px-3 py-2 text-xs text-[var(--state-warn)]">
                 <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   Chế độ <strong>Đề kiểm tra</strong> đang khóa chọn thẻ Flashcard
@@ -1095,7 +1095,7 @@ export function AssignmentBuilderClient({
             )}
 
             {assignment.mode === 'flashcard_deck' && (
-              <div className="mt-3 flex items-start gap-2 rounded-[6px] border border-[var(--state-warn)]/35 bg-[var(--state-warn-soft)] px-3 py-2 text-xs text-[var(--state-warn)]">
+              <div className="mt-3 flex items-start gap-2 rounded-[10px] border border-[var(--state-warn)]/35 bg-[var(--state-warn-soft)] px-3 py-2 text-xs text-[var(--state-warn)]">
                 <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   Chế độ <strong>Bộ Flashcard</strong> chỉ cho phép gắn thẻ
@@ -1117,7 +1117,7 @@ export function AssignmentBuilderClient({
                   onChange={(e) => setBankSearch(e.target.value)}
                   placeholder="Tìm câu hỏi, chủ đề, thẻ..."
                   aria-label="Tìm trong kho câu hỏi"
-                  className="min-h-[44px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)]"
+                  className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] py-2 pr-3 pl-9 text-sm text-[var(--ink-primary)]"
                 />
               </div>
 
@@ -1135,7 +1135,7 @@ export function AssignmentBuilderClient({
                     key={tab.key}
                     type="button"
                     onClick={() => setBankTypeFilter(tab.key)}
-                    className={`min-h-[36px] cursor-pointer rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    className={`min-h-[36px] cursor-pointer rounded-[10px] px-2.5 py-1 text-xs font-semibold transition-colors ${
                       bankTypeFilter === tab.key
                         ? 'bg-[var(--accent-cobalt)] text-white'
                         : 'border border-[var(--border-line)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)]'
@@ -1151,7 +1151,7 @@ export function AssignmentBuilderClient({
                   value={bankTopicFilter}
                   onChange={(e) => setBankTopicFilter(e.target.value)}
                   aria-label="Lọc theo chủ đề"
-                  className="min-h-[40px] w-full rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--ink-primary)]"
+                  className="min-h-[40px] w-full rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--ink-primary)]"
                 >
                   <option value="">Tất cả chủ đề</option>
                   {bankTopics.map((topic) => (
@@ -1164,7 +1164,7 @@ export function AssignmentBuilderClient({
             </div>
 
             {/* Selection Action Bar */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-2.5">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--border-line)] bg-[var(--bg-subtle)] p-2.5">
               <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
                 <span>Điểm/câu:</span>
                 <input
@@ -1183,7 +1183,7 @@ export function AssignmentBuilderClient({
                 type="button"
                 disabled={selectedBankIds.length === 0 || isAttaching}
                 onClick={handleAttachSelected}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[6px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[10px] bg-[var(--accent-cobalt)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-cobalt-dark)] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {isAttaching ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -1197,7 +1197,7 @@ export function AssignmentBuilderClient({
             {/* Question Bank Scrollable List */}
             <div className="mt-3 max-h-[540px] space-y-2 overflow-y-auto pr-1">
               {filteredBank.length === 0 ? (
-                <div className="rounded-[6px] border border-dashed border-[var(--border-strong)] p-6 text-center text-xs text-[var(--ink-secondary)]">
+                <div className="rounded-[10px] border border-dashed border-[var(--border-strong)] p-6 text-center text-xs text-[var(--ink-secondary)]">
                   {initialQuestionBank.length === 0
                     ? 'Kho câu hỏi đang trống. Hãy tạo câu hỏi ở mục Kho câu hỏi trước.'
                     : 'Không tìm thấy câu hỏi phù hợp với bộ lọc.'}
@@ -1212,7 +1212,7 @@ export function AssignmentBuilderClient({
                   return (
                     <label
                       key={q.id}
-                      className={`flex items-start gap-2.5 rounded-[6px] border p-3 transition-colors ${
+                      className={`flex items-start gap-2.5 rounded-[10px] border p-3 transition-colors ${
                         disabled
                           ? 'cursor-not-allowed border-[var(--border-line)] bg-[var(--bg-desk)] opacity-55'
                           : isSelected
@@ -1230,7 +1230,7 @@ export function AssignmentBuilderClient({
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
-                            className={`rounded-[4px] border px-1.5 py-0.5 text-[10px] font-semibold ${typeMeta.badgeClass}`}
+                            className={`rounded-[8px] border px-1.5 py-0.5 text-[10px] font-semibold ${typeMeta.badgeClass}`}
                           >
                             {typeMeta.label}
                           </span>
@@ -1240,7 +1240,7 @@ export function AssignmentBuilderClient({
                             </span>
                           )}
                           {alreadyAttached && (
-                            <span className="rounded-[4px] bg-[var(--state-correct-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--state-correct)]">
+                            <span className="rounded-[8px] bg-[var(--state-correct-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--state-correct)]">
                               Đã có trong bài
                             </span>
                           )}
